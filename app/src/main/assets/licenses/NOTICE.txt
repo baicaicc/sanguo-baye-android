@@ -1,0 +1,10 @@
+三国霸业 Android 私人怀旧版
+
+本应用使用 BGWP 维护的《三国霸业》移植项目。
+
+- C / WebAssembly 引擎：Copyright (c) 2015 loongw，MIT License
+- H5 前端与本应用修改：GNU General Public License v2.0
+- 上游源码：https://gitee.com/bgwp/baye-fmj-app
+- 本构建固定上游提交：ca3eef74d46778e91befce19d0bf41625696ff83
+
+游戏原作版权归原厂商。本应用仅用于个人学习与怀旧，不作商业用途。
