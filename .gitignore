@@ -1,5 +1,6 @@
 .gradle/
 .wrangler/
+.superpowers/
 .idea/
 local.properties
 keystore.properties
