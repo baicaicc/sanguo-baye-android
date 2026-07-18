@@ -532,6 +532,7 @@
                 overflow: hidden !important;
             }
         </style>
+        <link rel="stylesheet" type="text/css" href="css/remaster.css" />
         
         <!-- Android 私人版：先恢复进度并固定为词典原版 -->
         <script src="js/android-progress.js"></script>
@@ -555,6 +556,71 @@
         <div id="info"></div>
         
                 <div id="zone"></div>
+
+    <div id="rm-shell" aria-label="三国霸业高清重制界面">
+      <header class="rm-topbar">
+        <div class="rm-brand">
+          <span class="rm-brand-mark">三国霸业</span>
+          <span class="rm-brand-sub">HD REMASTER</span>
+        </div>
+        <div class="rm-date" aria-label="游戏日期">
+          <strong id="rm-year">—</strong>
+          <span id="rm-month">—月</span>
+          <span>·</span>
+          <span id="rm-mode">天下</span>
+        </div>
+        <div class="rm-top-actions">
+          <button class="rm-icon-button" type="button" data-send-key="51">视图</button>
+          <button class="rm-icon-button" type="button" data-send-key="38">帮助</button>
+        </div>
+      </header>
+
+      <main class="rm-workspace">
+        <aside class="rm-rail" aria-label="方向控制">
+          <div class="rm-rail-label">MOVE / SELECT</div>
+          <div class="rm-dpad">
+            <button class="rm-control" type="button" data-key="up" aria-label="上">↑</button>
+            <button class="rm-control" type="button" data-key="down" aria-label="下">↓</button>
+            <button class="rm-control" type="button" data-key="left" aria-label="左">←</button>
+            <button class="rm-control" type="button" data-key="right" aria-label="右">→</button>
+            <span class="rm-center-dot" aria-hidden="true"></span>
+          </div>
+          <div class="rm-rail-label"><span id="rm-ruler">未开局</span> · <span id="rm-territory">0 城</span></div>
+        </aside>
+
+        <section class="rm-stage" aria-label="游戏画面">
+          <div class="rm-screen-frame" id="rm-screen-host"></div>
+        </section>
+
+        <aside class="rm-rail" aria-label="游戏操作">
+          <div class="rm-rail-label">ORDERS</div>
+          <div class="rm-actions">
+            <button class="rm-control rm-action primary" type="button" data-send-key="39">确认</button>
+            <button class="rm-control rm-action danger" type="button" data-send-key="40">返回</button>
+            <button class="rm-control rm-action" type="button" data-send-key="32">上页</button>
+            <button class="rm-control rm-action" type="button" data-send-key="33">下页</button>
+            <button class="rm-control rm-action wide" type="button" data-send-key="40">系统</button>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <section id="rm-gate" class="rm-gate" aria-hidden="true" aria-label="游戏选择界面">
+      <div class="rm-gate-art">
+        <div class="rm-kicker" id="rm-gate-kicker">SANGUO BAYE · HD REMASTER</div>
+        <div class="rm-gate-title">三国霸业<small>山河仍在 · 棋局已新</small></div>
+        <p class="rm-gate-copy" id="rm-gate-copy">原作规则，现代呈现。</p>
+      </div>
+      <div class="rm-gate-content">
+        <h1 class="rm-gate-heading" id="rm-gate-heading">再定山河</h1>
+        <p class="rm-gate-subtitle" id="rm-gate-subtitle">选择一段新的征程。</p>
+        <div id="rm-choice-list" class="rm-choice-list"></div>
+        <div class="rm-gate-footer">
+          <span class="rm-build">ANDROID · OFFLINE · V2.0.0</span>
+          <button id="rm-gate-cancel" class="rm-quiet-button" type="button">返回上一层</button>
+        </div>
+      </div>
+    </section>
 
     <!-- 方向按钮 -->
     <div class="direction-pad" id="direction_pad">
@@ -785,6 +851,9 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 </script>
+
+<!-- Android 高清重制显示层 -->
+<script src="js/remaster.js"></script>
 
 <!-- 视口管理器 -->
 <script src="js/viewport-manager.js"></script>

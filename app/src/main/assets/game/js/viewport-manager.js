@@ -9,62 +9,11 @@ function isDevicePortrait() {
 }
 
 function reloadLCD(){
-    var height = window.innerHeight;
-    var width = window.innerWidth;
-    console.log(height,width);
-
-    if (height > width) {
-        console.log('竖屏状态');
-
-        // 竖屏模式：让 CSS 媒体查询接管，清除所有内联样式
-        $("#app").attr('style', '');
-        $("#lcd").attr('style', '');
-
-        lcdRotateMode = 0;  // 不旋转
-    } else {
-        console.log('横屏状态，取消缩放，与body大小一致');
-
-        // 横屏模式：让游戏画面填满整个屏幕，与body大小一致
-        // 直接使用屏幕的完整宽高，不进行任何缩放
-
-        // 对app容器应用全屏尺寸，取消缩放
-        $("#app").css({
-            'width': width + 'px',
-            'height': height + 'px',
-            'position': 'fixed',
-            'left': '0px',
-            'top': '0px',
-            'margin-left': '0px',
-            'margin-top': '0px',
-            'display': 'block',
-            '-webkit-transform': 'none',
-            'transform': 'none',
-            'transform-origin': 'center center'
-        });
-
-        $("#lcd").css({
-            'height': height + 'px',
-            'width': width + 'px',
-            '-webkit-transform': 'none',
-            'transform': 'none',
-            'transform-origin': 'left top',
-            'position': 'absolute',
-            'left': '0px',
-            'top': '0px',
-            'margin-left': '0px',
-            'margin-top': '0px'
-        });
-        lcdRotateMode = 0;
-
-        // 横屏模式下禁用用户缩放
-        updateViewportScale(1.0, false);
+    lcdRotateMode = 0;
+    updateViewportScale(1.0, false);
+    if (window.BayeRemaster) {
+        window.BayeRemaster.layout();
     }
-
-    // 更新滤镜层大小
-    $("#filterOverlay").css({
-        'width': '100%',
-        'height': '100%'
-    });
 }
 
 // 更新视口缩放设置
@@ -87,4 +36,3 @@ function updateViewportScale(scale, enableZoom) {
         }
     }
 }
-

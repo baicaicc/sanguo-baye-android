@@ -9,7 +9,8 @@ Imported from:
 
 Local changes:
 
-- Use one fixed entry page and the classic dictionary data file.
+- Use one fixed entry page with the classic and 208×128 data files.
 - Remove redirects, remote services, VIP multipliers, all-items helpers and MOD selection.
 - Add an Android-only progress backup bridge.
+- Add an Android-only high-density presentation layer and input shell.
 - Package resources in an offline Android application without network permission.

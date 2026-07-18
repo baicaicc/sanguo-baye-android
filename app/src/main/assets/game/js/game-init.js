@@ -31,17 +31,11 @@ Module.postRun = function (){
     lcdInit();
     touchScreenInit("lcd");
 
-    // 清除可能导致问题的方向设置，使用自动检测
-    localStorage.removeItem('bayeDisplayOrientation');
-    console.log('使用自动检测的横竖屏模式');
-    reloadLCD();
-
-    //判断手机横竖屏状态：
-    window.addEventListener("onorientationchange" in window ? "orientationchange" : "resize", function() {
-        reloadLCD();
-    }, false);
-
-    $(window).resize(reloadLCD);
+    localStorage.setItem('bayeDisplayOrientation', 'landscape');
+    if (window.BayeRemaster) {
+        window.BayeRemaster.install();
+        window.BayeRemaster.layout();
+    }
 
     if (bayeDebugMode) {
         $("#info").show();

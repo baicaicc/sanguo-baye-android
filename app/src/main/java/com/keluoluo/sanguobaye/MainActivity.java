@@ -83,8 +83,7 @@ public final class MainActivity extends Activity {
         super.onConfigurationChanged(newConfig);
         configureImmersiveMode();
         webView.evaluateJavascript(
-                "if (window.bayePocketApplyOrientation) { window.bayePocketApplyOrientation(); }"
-                        + "if (typeof reloadLCD === 'function') { reloadLCD(); }",
+                "if (window.BayeRemaster) { window.BayeRemaster.layout(); }",
                 null
         );
     }
