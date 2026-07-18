@@ -1,4 +1,5 @@
 .gradle/
+.wrangler/
 .idea/
 local.properties
 keystore.properties
