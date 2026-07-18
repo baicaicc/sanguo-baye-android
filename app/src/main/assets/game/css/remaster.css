@@ -256,6 +256,49 @@ body.remaster-ready #app {
     overflow: hidden !important;
 }
 
+body.remaster-ready.rm-booting #app { visibility: hidden !important; }
+
+.rm-boot-plate {
+    position: absolute;
+    z-index: 7;
+    inset: 6px;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 8px;
+    border-radius: 12px;
+    background:
+        radial-gradient(circle at 50% 42%, rgba(69, 94, 75, 0.3), transparent 42%),
+        #0b110d;
+    color: #edf1e8;
+    transition: opacity 180ms ease;
+}
+
+.rm-boot-plate.hidden { opacity: 0; pointer-events: none; }
+.rm-boot-plate small { color: #d0aa61; font: 750 10px/1 ui-monospace, monospace; letter-spacing: 0.24em; }
+.rm-boot-plate strong { font-family: "Songti SC", "STSong", serif; font-size: clamp(38px, 8vh, 72px); letter-spacing: 0.14em; }
+.rm-boot-plate span { color: #78867a; font-size: 11px; letter-spacing: 0.2em; }
+.rm-boot-plate i {
+    width: 96px;
+    height: 2px;
+    margin-top: 16px;
+    overflow: hidden;
+    background: #26342a;
+}
+.rm-boot-plate i::after {
+    content: "";
+    display: block;
+    width: 42%;
+    height: 100%;
+    background: #a9c095;
+    animation: rm-boot-progress 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes rm-boot-progress {
+    from { transform: translateX(-15%); }
+    to { transform: translateX(155%); }
+}
+
 body.remaster-ready #lcd {
     position: absolute !important;
     inset: 0 !important;

@@ -1,3 +1,4 @@
+var _process$versions, _document$currentScri;
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
@@ -12,14 +13,13 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
-function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
-function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
-function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { if (r) i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n;else { var o = function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); }; o("next", 0), o("throw", 1), o("return", 2); } }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 // include: shell.js
 // The Module object: Our interface to the outside world. We import
@@ -45,24 +45,27 @@ var ENVIRONMENT_IS_WEB = (typeof window === "undefined" ? "undefined" : _typeof(
 var ENVIRONMENT_IS_WORKER = typeof WorkerGlobalScope != 'undefined';
 // N.b. Electron.js environment is simultaneously a NODE-environment, but
 // also a web environment.
-var ENVIRONMENT_IS_NODE = (typeof process === "undefined" ? "undefined" : _typeof(process)) == 'object' && _typeof(process.versions) == 'object' && typeof process.versions.node == 'string' && process.type != 'renderer';
+var ENVIRONMENT_IS_NODE = (typeof process === "undefined" ? "undefined" : _typeof(process)) == 'object' && ((_process$versions = process.versions) === null || _process$versions === void 0 ? void 0 : _process$versions.node) && process.type != 'renderer';
 var ENVIRONMENT_IS_SHELL = !ENVIRONMENT_IS_WEB && !ENVIRONMENT_IS_NODE && !ENVIRONMENT_IS_WORKER;
-if (ENVIRONMENT_IS_NODE) {}
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
 
-// Sometimes an existing Module object exists with properties
-// meant to overwrite the default module functionality. Here
-// we collect those properties and reapply _after_ we configure
-// the current environment's defaults to avoid having to be so
-// defensive during initialization.
-var moduleOverrides = _objectSpread({}, Module);
 var arguments_ = [];
 var thisProgram = './this.program';
 var quit_ = function quit_(status, toThrow) {
   throw toThrow;
 };
+
+// In MODULARIZE mode _scriptName needs to be captured already at the very top of the page immediately when the page is parsed, so it is generated there
+// before the page load. In non-MODULARIZE modes generate it here.
+var _scriptName = typeof document != 'undefined' ? (_document$currentScri = document.currentScript) === null || _document$currentScri === void 0 ? void 0 : _document$currentScri.src : undefined;
+if (typeof __filename != 'undefined') {
+  // Node
+  _scriptName = __filename;
+} else if (ENVIRONMENT_IS_WORKER) {
+  _scriptName = self.location.href;
+}
 
 // `/` should be present at the end if `scriptDirectory` is not empty
 var scriptDirectory = '';
@@ -79,7 +82,6 @@ if (ENVIRONMENT_IS_NODE) {
   // These modules will usually be used on Node.js. Load them eagerly to avoid
   // the complexity of lazy-loading.
   var fs = require('fs');
-  var nodePath = require('path');
   scriptDirectory = __dirname + '/';
 
   // include: node_shell_read.js
@@ -90,21 +92,18 @@ if (ENVIRONMENT_IS_NODE) {
     return ret;
   };
   readAsync = /*#__PURE__*/function () {
-    var _ref = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee(filename) {
+    var _ref = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee(filename) {
       var binary,
         ret,
         _args = arguments;
-      return _regeneratorRuntime().wrap(function _callee$(_context) {
-        while (1) switch (_context.prev = _context.next) {
+      return _regenerator().w(function (_context) {
+        while (1) switch (_context.n) {
           case 0:
             binary = _args.length > 1 && _args[1] !== undefined ? _args[1] : true;
             // See the comment in the `readBinary` function.
             filename = isFileURI(filename) ? new URL(filename) : filename;
             ret = fs.readFileSync(filename, binary ? undefined : 'utf8');
-            return _context.abrupt("return", ret);
-          case 4:
-          case "end":
-            return _context.stop();
+            return _context.a(2, ret);
         }
       }, _callee);
     }));
@@ -113,10 +112,12 @@ if (ENVIRONMENT_IS_NODE) {
     };
   }();
   // end include: node_shell_read.js
-  if (!Module['thisProgram'] && process.argv.length > 1) {
+  if (process.argv.length > 1) {
     thisProgram = process.argv[1].replace(/\\/g, '/');
   }
   arguments_ = process.argv.slice(2);
+
+  // MODULARIZE will export the module in the proper place outside, we don't need to export here
   if (typeof module != 'undefined') {
     module['exports'] = Module;
   }
@@ -141,23 +142,11 @@ if (ENVIRONMENT_IS_NODE) {
   // Node.js workers are detected as a combination of ENVIRONMENT_IS_WORKER and
   // ENVIRONMENT_IS_NODE.
   if (ENVIRONMENT_IS_WEB || ENVIRONMENT_IS_WORKER) {
-    if (ENVIRONMENT_IS_WORKER) {
-      // Check worker, not web, since window could be polyfilled
-      scriptDirectory = self.location.href;
-    } else if (typeof document != 'undefined' && document.currentScript) {
-      // web
-      scriptDirectory = document.currentScript.src;
-    }
-    // blob urls look like blob:http://site.com/etc/etc and we cannot infer anything from them.
-    // otherwise, slice off the final part of the url to find the script directory.
-    // if scriptDirectory does not contain a slash, lastIndexOf will return -1,
-    // and scriptDirectory will correctly be replaced with an empty string.
-    // If scriptDirectory contains a query (starting with ?) or a fragment (starting with #),
-    // they are removed because they could contain a slash.
-    if (scriptDirectory.startsWith('blob:')) {
-      scriptDirectory = '';
-    } else {
-      scriptDirectory = scriptDirectory.slice(0, scriptDirectory.replace(/[?#].*/, '').lastIndexOf('/') + 1);
+    try {
+      scriptDirectory = new URL('.', _scriptName).href; // includes trailing slash
+    } catch (_unused) {
+      // Must be a `blob:` or `data:` URL (e.g. `blob:http://site.com/etc/etc`), we cannot
+      // infer anything from them.
     }
     {
       // include: web_or_worker_shell_read.js
@@ -171,16 +160,16 @@ if (ENVIRONMENT_IS_NODE) {
         };
       }
       readAsync = /*#__PURE__*/function () {
-        var _ref2 = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee2(url) {
+        var _ref2 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2(url) {
           var response;
-          return _regeneratorRuntime().wrap(function _callee2$(_context2) {
-            while (1) switch (_context2.prev = _context2.next) {
+          return _regenerator().w(function (_context2) {
+            while (1) switch (_context2.n) {
               case 0:
                 if (!isFileURI(url)) {
-                  _context2.next = 2;
+                  _context2.n = 1;
                   break;
                 }
-                return _context2.abrupt("return", new Promise(function (resolve, reject) {
+                return _context2.a(2, new Promise(function (resolve, reject) {
                   var xhr = new XMLHttpRequest();
                   xhr.open('GET', url, true);
                   xhr.responseType = 'arraybuffer';
@@ -195,23 +184,22 @@ if (ENVIRONMENT_IS_NODE) {
                   xhr.onerror = reject;
                   xhr.send(null);
                 }));
-              case 2:
-                _context2.next = 4;
+              case 1:
+                _context2.n = 2;
                 return fetch(url, {
                   credentials: 'same-origin'
                 });
-              case 4:
-                response = _context2.sent;
+              case 2:
+                response = _context2.v;
                 if (!response.ok) {
-                  _context2.next = 7;
+                  _context2.n = 3;
                   break;
                 }
-                return _context2.abrupt("return", response.arrayBuffer());
-              case 7:
+                return _context2.a(2, response.arrayBuffer());
+              case 3:
                 throw new Error(response.status + ' : ' + response.url);
-              case 8:
-              case "end":
-                return _context2.stop();
+              case 4:
+                return _context2.a(2);
             }
           }, _callee2);
         }));
@@ -222,24 +210,9 @@ if (ENVIRONMENT_IS_NODE) {
       // end include: web_or_worker_shell_read.js
     }
   } else {}
-var out = Module['print'] || console.log.bind(console);
-var err = Module['printErr'] || console.error.bind(console);
+var out = console.log.bind(console);
+var err = console.error.bind(console);
 
-// Merge back in the overrides
-Object.assign(Module, moduleOverrides);
-// Free the object hierarchy contained in the overrides, this lets the GC
-// reclaim data used.
-moduleOverrides = null;
-
-// Emit code to handle expected values on the Module object. This applies Module.x
-// to the proper local x. This has two benefits: first, we only emit it if it is
-// expected to arrive, and second, by using a local everywhere else that can be
-// minified.
-
-if (Module['arguments']) arguments_ = Module['arguments'];
-if (Module['thisProgram']) thisProgram = Module['thisProgram'];
-
-// perform assertions in shell.js after we set up out() and err(), as otherwise if an assertion fails it cannot print the message
 // end include: shell.js
 
 // include: preamble.js
@@ -253,11 +226,9 @@ if (Module['thisProgram']) thisProgram = Module['thisProgram'];
 // An online HTML version (which may be of a different version of Emscripten)
 //    is up at http://kripken.github.io/emscripten-site/docs/api_reference/preamble.js.html
 
-var wasmBinary = Module['wasmBinary'];
+var wasmBinary;
 
 // Wasm globals
-
-var wasmMemory;
 
 //========================================
 // Runtime essentials
@@ -286,9 +257,25 @@ function assert(condition, text) {
   }
 }
 
+/**
+ * Indicates whether filename is delivered via file protocol (as opposed to http/https)
+ * @noinline
+ */
+var isFileURI = function isFileURI(filename) {
+  return filename.startsWith('file://');
+};
+
+// include: runtime_common.js
+// include: runtime_stack_check.js
+// end include: runtime_stack_check.js
+// include: runtime_exceptions.js
+// end include: runtime_exceptions.js
+// include: runtime_debug.js
+// end include: runtime_debug.js
 // Memory management
 
-var HEAP, /** @type {!Int8Array} */
+var wasmMemory;
+var /** @type {!Int8Array} */
   HEAP8, /** @type {!Uint8Array} */
   HEAPU8, /** @type {!Int16Array} */
   HEAP16, /** @type {!Uint16Array} */
@@ -298,35 +285,16 @@ var HEAP, /** @type {!Int8Array} */
   HEAPF32, /** @type {!Float64Array} */
   HEAPF64;
 var runtimeInitialized = false;
-
-/**
- * Indicates whether filename is delivered via file protocol (as opposed to http/https)
- * @noinline
- */
-var isFileURI = function isFileURI(filename) {
-  return filename.startsWith('file://');
-};
-
-// include: runtime_shared.js
-// include: runtime_stack_check.js
-// end include: runtime_stack_check.js
-// include: runtime_exceptions.js
-// end include: runtime_exceptions.js
-// include: runtime_debug.js
-// end include: runtime_debug.js
-// include: memoryprofiler.js
-// end include: memoryprofiler.js
-
 function updateMemoryViews() {
   var b = wasmMemory.buffer;
-  Module['HEAP8'] = HEAP8 = new Int8Array(b);
-  Module['HEAP16'] = HEAP16 = new Int16Array(b);
-  Module['HEAPU8'] = HEAPU8 = new Uint8Array(b);
-  Module['HEAPU16'] = HEAPU16 = new Uint16Array(b);
-  Module['HEAP32'] = HEAP32 = new Int32Array(b);
-  Module['HEAPU32'] = HEAPU32 = new Uint32Array(b);
-  Module['HEAPF32'] = HEAPF32 = new Float32Array(b);
-  Module['HEAPF64'] = HEAPF64 = new Float64Array(b);
+  HEAP8 = new Int8Array(b);
+  HEAP16 = new Int16Array(b);
+  HEAPU8 = new Uint8Array(b);
+  HEAPU16 = new Uint16Array(b);
+  HEAP32 = new Int32Array(b);
+  HEAPU32 = new Uint32Array(b);
+  HEAPF32 = new Float32Array(b);
+  HEAPF64 = new Float64Array(b);
 }
 
 // The performance global was added to node in v16.0.0:
@@ -339,32 +307,43 @@ if (ENVIRONMENT_IS_NODE) {
   // don't have `globalThis`.
   (_global$performance = (_global = global).performance) !== null && _global$performance !== void 0 ? _global$performance : _global.performance = require('perf_hooks').performance;
 }
-// end include: runtime_shared.js
+
+// include: memoryprofiler.js
+// end include: memoryprofiler.js
+// end include: runtime_common.js
 function preRun() {
-  if (Module['preRun']) {
-    if (typeof Module['preRun'] == 'function') Module['preRun'] = [Module['preRun']];
-    while (Module['preRun'].length) {
-      addOnPreRun(Module['preRun'].shift());
-    }
-  }
-  callRuntimeCallbacks(onPreRuns);
+  // No ATPRERUNS hooks
 }
 function initRuntime() {
   runtimeInitialized = true;
+
+  // Begin ATINITS hooks
   if (!Module['noFSInit'] && !FS.initialized) FS.init();
   TTY.init();
+  // End ATINITS hooks
+
   wasmExports['__wasm_call_ctors']();
+
+  // Begin ATPOSTCTORS hooks
   FS.ignorePermissions = false;
+  // End ATPOSTCTORS hooks
 }
-function preMain() {}
+function preMain() {
+  // No ATMAINS hooks
+}
 function postRun() {
+  // PThreads reuse the runtime from the main thread.
+
   if (Module['postRun']) {
     if (typeof Module['postRun'] == 'function') Module['postRun'] = [Module['postRun']];
     while (Module['postRun'].length) {
       addOnPostRun(Module['postRun'].shift());
     }
   }
+
+  // Begin ATPOSTRUNS hooks
   callRuntimeCallbacks(onPostRuns);
+  // End ATPOSTRUNS hooks
 }
 
 // A counter of dependencies for calling run(). If we need to
@@ -377,18 +356,11 @@ function postRun() {
 var runDependencies = 0;
 var dependenciesFulfilled = null; // overridden to take different actions when all run dependencies are fulfilled
 
-function getUniqueRunDependency(id) {
-  return id;
-}
 function addRunDependency(id) {
-  var _Module$monitorRunDep;
   runDependencies++;
-  (_Module$monitorRunDep = Module['monitorRunDependencies']) === null || _Module$monitorRunDep === void 0 || _Module$monitorRunDep.call(Module, runDependencies);
 }
 function removeRunDependency(id) {
-  var _Module$monitorRunDep2;
   runDependencies--;
-  (_Module$monitorRunDep2 = Module['monitorRunDependencies']) === null || _Module$monitorRunDep2 === void 0 || _Module$monitorRunDep2.call(Module, runDependencies);
   if (runDependencies == 0) {
     if (dependenciesFulfilled) {
       var callback = dependenciesFulfilled;
@@ -400,8 +372,6 @@ function removeRunDependency(id) {
 
 /** @param {string|number=} what */
 function abort(what) {
-  var _Module$onAbort;
-  (_Module$onAbort = Module['onAbort']) === null || _Module$onAbort === void 0 || _Module$onAbort.call(Module, what);
   what = 'Aborted(' + what + ')';
   // TODO(sbc): Should we remove printing and leave it up to whoever
   // catches the exception?
@@ -447,31 +417,28 @@ function getWasmBinary(_x3) {
   return _getWasmBinary.apply(this, arguments);
 }
 function _getWasmBinary() {
-  _getWasmBinary = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee4(binaryFile) {
-    var response;
-    return _regeneratorRuntime().wrap(function _callee4$(_context4) {
-      while (1) switch (_context4.prev = _context4.next) {
+  _getWasmBinary = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4(binaryFile) {
+    var response, _t;
+    return _regenerator().w(function (_context4) {
+      while (1) switch (_context4.n) {
         case 0:
           if (wasmBinary) {
-            _context4.next = 10;
+            _context4.n = 4;
             break;
           }
-          _context4.prev = 1;
-          _context4.next = 4;
+          _context4.p = 1;
+          _context4.n = 2;
           return readAsync(binaryFile);
+        case 2:
+          response = _context4.v;
+          return _context4.a(2, new Uint8Array(response));
+        case 3:
+          _context4.p = 3;
+          _t = _context4.v;
         case 4:
-          response = _context4.sent;
-          return _context4.abrupt("return", new Uint8Array(response));
-        case 8:
-          _context4.prev = 8;
-          _context4.t0 = _context4["catch"](1);
-        case 10:
-          return _context4.abrupt("return", getBinarySync(binaryFile));
-        case 11:
-        case "end":
-          return _context4.stop();
+          return _context4.a(2, getBinarySync(binaryFile));
       }
-    }, _callee4, null, [[1, 8]]);
+    }, _callee4, null, [[1, 3]]);
   }));
   return _getWasmBinary.apply(this, arguments);
 }
@@ -479,31 +446,30 @@ function instantiateArrayBuffer(_x4, _x5) {
   return _instantiateArrayBuffer.apply(this, arguments);
 }
 function _instantiateArrayBuffer() {
-  _instantiateArrayBuffer = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee5(binaryFile, imports) {
-    var binary, instance;
-    return _regeneratorRuntime().wrap(function _callee5$(_context5) {
-      while (1) switch (_context5.prev = _context5.next) {
+  _instantiateArrayBuffer = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee5(binaryFile, imports) {
+    var binary, instance, _t2;
+    return _regenerator().w(function (_context5) {
+      while (1) switch (_context5.n) {
         case 0:
-          _context5.prev = 0;
-          _context5.next = 3;
+          _context5.p = 0;
+          _context5.n = 1;
           return getWasmBinary(binaryFile);
-        case 3:
-          binary = _context5.sent;
-          _context5.next = 6;
+        case 1:
+          binary = _context5.v;
+          _context5.n = 2;
           return WebAssembly.instantiate(binary, imports);
-        case 6:
-          instance = _context5.sent;
-          return _context5.abrupt("return", instance);
-        case 10:
-          _context5.prev = 10;
-          _context5.t0 = _context5["catch"](0);
-          err("failed to asynchronously prepare wasm: ".concat(_context5.t0));
-          abort(_context5.t0);
-        case 14:
-        case "end":
-          return _context5.stop();
+        case 2:
+          instance = _context5.v;
+          return _context5.a(2, instance);
+        case 3:
+          _context5.p = 3;
+          _t2 = _context5.v;
+          err("failed to asynchronously prepare wasm: ".concat(_t2));
+          abort(_t2);
+        case 4:
+          return _context5.a(2);
       }
-    }, _callee5, null, [[0, 10]]);
+    }, _callee5, null, [[0, 3]]);
   }));
   return _instantiateArrayBuffer.apply(this, arguments);
 }
@@ -511,12 +477,14 @@ function instantiateAsync(_x6, _x7, _x8) {
   return _instantiateAsync.apply(this, arguments);
 }
 function _instantiateAsync() {
-  _instantiateAsync = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee6(binary, binaryFile, imports) {
-    var response, instantiationResult;
-    return _regeneratorRuntime().wrap(function _callee6$(_context6) {
-      while (1) switch (_context6.prev = _context6.next) {
+  _instantiateAsync = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee6(binary, binaryFile, imports) {
+    var response, instantiationResult, _t3;
+    return _regenerator().w(function (_context6) {
+      while (1) switch (_context6.n) {
         case 0:
-          if (!(!binary && typeof WebAssembly.instantiateStreaming == 'function'
+          if (!(!binary
+          // See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WebAssembly/instantiateStreaming
+          && WebAssembly.instantiateStreaming
           // Don't use streaming for file:// delivered objects in a webview, fetch them synchronously.
           && !isFileURI(binaryFile)
           // Avoid instantiateStreaming() on Node.js environment for now, as while
@@ -526,35 +494,31 @@ function _instantiateAsync() {
           // Reference:
           //   https://github.com/emscripten-core/emscripten/pull/16917
           && !ENVIRONMENT_IS_NODE)) {
-            _context6.next = 14;
+            _context6.n = 4;
             break;
           }
-          _context6.prev = 1;
+          _context6.p = 1;
           response = fetch(binaryFile, {
             credentials: 'same-origin'
           });
-          _context6.next = 5;
+          _context6.n = 2;
           return WebAssembly.instantiateStreaming(response, imports);
-        case 5:
-          instantiationResult = _context6.sent;
-          return _context6.abrupt("return", instantiationResult);
-        case 9:
-          _context6.prev = 9;
-          _context6.t0 = _context6["catch"](1);
+        case 2:
+          instantiationResult = _context6.v;
+          return _context6.a(2, instantiationResult);
+        case 3:
+          _context6.p = 3;
+          _t3 = _context6.v;
           // We expect the most common failure cause to be a bad MIME type for the binary,
           // in which case falling back to ArrayBuffer instantiation should work.
-          err("wasm streaming compile failed: ".concat(_context6.t0));
+          err("wasm streaming compile failed: ".concat(_t3));
           err('falling back to ArrayBuffer instantiation');
           // fall back of instantiateArrayBuffer below
-        case 13:
           ;
-        case 14:
-          return _context6.abrupt("return", instantiateArrayBuffer(binaryFile, imports));
-        case 15:
-        case "end":
-          return _context6.stop();
+        case 4:
+          return _context6.a(2, instantiateArrayBuffer(binaryFile, imports));
       }
-    }, _callee6, null, [[1, 9]]);
+    }, _callee6, null, [[1, 3]]);
   }));
   return _instantiateAsync.apply(this, arguments);
 }
@@ -572,10 +536,10 @@ function createWasm() {
   return _createWasm.apply(this, arguments);
 } // Globals used by JS i64 conversions (see makeSetValue)
 function _createWasm() {
-  _createWasm = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee7() {
+  _createWasm = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee7() {
     var receiveInstance, receiveInstantiationResult, info, result, exports;
-    return _regeneratorRuntime().wrap(function _callee7$(_context7) {
-      while (1) switch (_context7.prev = _context7.next) {
+    return _regenerator().w(function (_context7) {
+      while (1) switch (_context7.n) {
         case 0:
           receiveInstantiationResult = function _receiveInstantiation(result) {
             // 'result' is a ResultObject object which has both the module and instance.
@@ -589,6 +553,7 @@ function _createWasm() {
             wasmExports = Asyncify.instrumentWasmExports(wasmExports);
             wasmMemory = wasmExports['memory'];
             updateMemoryViews();
+            assignWasmExports(wasmExports);
             removeRunDependency('wasm-instantiate');
             return wasmExports;
           }; // Load the wasm module and create an instance of using native support in the JS engine.
@@ -599,33 +564,14 @@ function _createWasm() {
           addRunDependency('wasm-instantiate');
 
           // Prefer streaming instantiation if available.
-          info = getWasmImports(); // User shell pages can write their own Module.instantiateWasm = function(imports, successCallback) callback
-          // to manually instantiate the Wasm module themselves. This allows pages to
-          // run the instantiation parallel to any other async startup actions they are
-          // performing.
-          // Also pthreads and wasm workers initialize the wasm instance through this
-          // path.
-          if (!Module['instantiateWasm']) {
-            _context7.next = 6;
-            break;
-          }
-          return _context7.abrupt("return", new Promise(function (resolve, reject) {
-            Module['instantiateWasm'](info, function (mod, inst) {
-              receiveInstance(mod, inst);
-              resolve(mod.exports);
-            });
-          }));
-        case 6:
+          info = getWasmImports();
           wasmBinaryFile !== null && wasmBinaryFile !== void 0 ? wasmBinaryFile : wasmBinaryFile = findWasmBinary();
-          _context7.next = 9;
+          _context7.n = 1;
           return instantiateAsync(wasmBinary, wasmBinaryFile, info);
-        case 9:
-          result = _context7.sent;
+        case 1:
+          result = _context7.v;
           exports = receiveInstantiationResult(result);
-          return _context7.abrupt("return", exports);
-        case 12:
-        case "end":
-          return _context7.stop();
+          return _context7.a(2, exports);
       }
     }, _callee7);
   }));
@@ -653,11 +599,22 @@ var callRuntimeCallbacks = function callRuntimeCallbacks(callbacks) {
 };
 var onPostRuns = [];
 var addOnPostRun = function addOnPostRun(cb) {
-  return onPostRuns.unshift(cb);
+  return onPostRuns.push(cb);
 };
-var onPreRuns = [];
-var addOnPreRun = function addOnPreRun(cb) {
-  return onPreRuns.unshift(cb);
+var dynCalls = {};
+var dynCallLegacy = function dynCallLegacy(sig, ptr, args) {
+  sig = sig.replace(/p/g, 'i');
+  var f = dynCalls[sig];
+  return f.apply(void 0, [ptr].concat(_toConsumableArray(args)));
+};
+var dynCall = function dynCall(sig, ptr) {
+  var args = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : [];
+  var promising = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : false;
+  var rtn = dynCallLegacy(sig, ptr, args);
+  function convert(rtn) {
+    return rtn;
+  }
+  return convert(rtn);
 };
 
 /**
@@ -688,7 +645,6 @@ function getValue(ptr) {
       abort("invalid type for getValue: ".concat(type));
   }
 }
-var noExitRuntime = Module['noExitRuntime'] || true;
 
 /**
  * @param {number} ptr
@@ -727,10 +683,10 @@ function setValue(ptr, value) {
   }
 }
 var stackRestore = function stackRestore(val) {
-  return _emscripten_stack_restore(val);
+  return __emscripten_stack_restore(val);
 };
 var stackSave = function stackSave() {
-  return _emscripten_stack_get_current2();
+  return _emscripten_stack_get_current();
 };
 var __abort_js = function __abort_js() {
   return abort('');
@@ -772,15 +728,12 @@ var handleException = function handleException(e) {
   }
   quit_(1, e);
 };
-var runtimeKeepaliveCounter = 0;
 var keepRuntimeAlive = function keepRuntimeAlive() {
-  return noExitRuntime || runtimeKeepaliveCounter > 0;
+  return true;
 };
 var _proc_exit = function _proc_exit(code) {
   EXITSTATUS = code;
   if (!keepRuntimeAlive()) {
-    var _Module$onExit;
-    (_Module$onExit = Module['onExit']) === null || _Module$onExit === void 0 || _Module$onExit.call(Module, code);
     ABORT = true;
   }
   quit_(code, new ExitStatus(code));
@@ -987,27 +940,8 @@ var MainLoop = {
     _emscripten_set_main_loop_timing(timingMode, timingValue);
     MainLoop.scheduler();
   },
-  updateStatus: function updateStatus() {
-    if (Module['setStatus']) {
-      var _MainLoop$remainingBl, _MainLoop$expectedBlo;
-      var message = Module['statusMessage'] || 'Please wait...';
-      var remaining = (_MainLoop$remainingBl = MainLoop.remainingBlockers) !== null && _MainLoop$remainingBl !== void 0 ? _MainLoop$remainingBl : 0;
-      var expected = (_MainLoop$expectedBlo = MainLoop.expectedBlockers) !== null && _MainLoop$expectedBlo !== void 0 ? _MainLoop$expectedBlo : 0;
-      if (remaining) {
-        if (remaining < expected) {
-          Module['setStatus']("{message} ({expected - remaining}/{expected})");
-        } else {
-          Module['setStatus'](message);
-        }
-      } else {
-        Module['setStatus']('');
-      }
-    }
-  },
-  init: function init() {
-    Module['preMainLoop'] && MainLoop.preMainLoop.push(Module['preMainLoop']);
-    Module['postMainLoop'] && MainLoop.postMainLoop.push(Module['postMainLoop']);
-  },
+  updateStatus: function updateStatus() {},
+  init: function init() {},
   runIter: function runIter(func) {
     if (ABORT) return;
     var _iterator = _createForOfIteratorHelper(MainLoop.preMainLoop),
@@ -1064,13 +998,9 @@ var MainLoop = {
   }(function (func) {
     if (typeof requestAnimationFrame == 'function') {
       requestAnimationFrame(func);
-      return;
+    } else {
+      MainLoop.fakeRequestAnimationFrame(func);
     }
-    var RAF = MainLoop.fakeRequestAnimationFrame;
-    if (typeof window != 'undefined') {
-      RAF = window['requestAnimationFrame'] || window['mozRequestAnimationFrame'] || window['webkitRequestAnimationFrame'] || window['msRequestAnimationFrame'] || window['oRequestAnimationFrame'] || RAF;
-    }
-    RAF(func);
   })
 };
 var safeRequestAnimationFrame = function safeRequestAnimationFrame(func) {
@@ -1102,10 +1032,6 @@ var _emscripten_resize_heap = function _emscripten_resize_heap(requestedSize) {
   abortOnCannotGrowMemory(requestedSize);
 };
 var _emscripten_sleep = function _emscripten_sleep(ms) {
-  // emscripten_sleep() does not return a value, but we still need a |return|
-  // here for stack switching support (ASYNCIFY=2). In that mode this function
-  // returns a Promise instead of nothing, and that Promise is what tells the
-  // wasm VM to pause the stack.
   return Asyncify.handleSleep(function (wakeUp) {
     return safeSetTimeout(wakeUp, ms);
   });
@@ -1256,6 +1182,16 @@ var PATH_FS = {
   }
 };
 var UTF8Decoder = typeof TextDecoder != 'undefined' ? new TextDecoder() : undefined;
+var findStringEnd = function findStringEnd(heapOrArray, idx, maxBytesToRead, ignoreNul) {
+  var maxIdx = idx + maxBytesToRead;
+  if (ignoreNul) return maxIdx;
+  // TextDecoder needs to know the byte length in advance, it doesn't stop on
+  // null terminator by itself.
+  // As a tiny code save trick, compare idx against maxIdx using a negation,
+  // so that maxBytesToRead=undefined/NaN means Infinity.
+  while (heapOrArray[idx] && !(idx >= maxIdx)) ++idx;
+  return idx;
+};
 
 /**
  * Given a pointer 'idx' to a null-terminated UTF8-encoded string in the given
@@ -1264,25 +1200,20 @@ var UTF8Decoder = typeof TextDecoder != 'undefined' ? new TextDecoder() : undefi
  * heapOrArray is either a regular array, or a JavaScript typed array view.
  * @param {number=} idx
  * @param {number=} maxBytesToRead
+ * @param {boolean=} ignoreNul - If true, the function will not stop on a NUL character.
  * @return {string}
  */
 var UTF8ArrayToString = function UTF8ArrayToString(heapOrArray) {
   var idx = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 0;
-  var maxBytesToRead = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : NaN;
-  var endIdx = idx + maxBytesToRead;
-  var endPtr = idx;
-  // TextDecoder needs to know the byte length in advance, it doesn't stop on
-  // null terminator by itself.  Also, use the length info to avoid running tiny
-  // strings through TextDecoder, since .subarray() allocates garbage.
-  // (As a tiny code save trick, compare endPtr against endIdx using a negation,
-  // so that undefined/NaN means Infinity)
-  while (heapOrArray[endPtr] && !(endPtr >= endIdx)) ++endPtr;
+  var maxBytesToRead = arguments.length > 2 ? arguments[2] : undefined;
+  var ignoreNul = arguments.length > 3 ? arguments[3] : undefined;
+  var endPtr = findStringEnd(heapOrArray, idx, maxBytesToRead, ignoreNul);
+
+  // When using conditional TextDecoder, skip it for short strings as the overhead of the native call is not worth it.
   if (endPtr - idx > 16 && heapOrArray.buffer && UTF8Decoder) {
     return UTF8Decoder.decode(heapOrArray.subarray(idx, endPtr));
   }
   var str = '';
-  // If building with TextDecoder, we have already computed the string length
-  // above, so test loop end condition against that
   while (idx < endPtr) {
     // For UTF8 byte structure, see:
     // http://en.wikipedia.org/wiki/UTF-8#Description
@@ -1342,18 +1273,10 @@ var stringToUTF8Array = function stringToUTF8Array(str, heap, outIdx, maxBytesTo
   var startIdx = outIdx;
   var endIdx = outIdx + maxBytesToWrite - 1; // -1 for string null terminator.
   for (var i = 0; i < str.length; ++i) {
-    // Gotcha: charCodeAt returns a 16-bit word that is a UTF-16 encoded code
-    // unit, not a Unicode code point of the character! So decode
-    // UTF16->UTF32->UTF8.
-    // See http://unicode.org/faq/utf_bom.html#utf16-3
     // For UTF8 byte structure, see http://en.wikipedia.org/wiki/UTF-8#Description
     // and https://www.ietf.org/rfc/rfc2279.txt
     // and https://tools.ietf.org/html/rfc3629
-    var u = str.charCodeAt(i); // possibly a lead surrogate
-    if (u >= 0xD800 && u <= 0xDFFF) {
-      var u1 = str.charCodeAt(++i);
-      u = 0x10000 + ((u & 0x3FF) << 10) | u1 & 0x3FF;
-    }
+    var u = str.codePointAt(i);
     if (u <= 0x7F) {
       if (outIdx >= endIdx) break;
       heap[outIdx++] = u;
@@ -1372,6 +1295,9 @@ var stringToUTF8Array = function stringToUTF8Array(str, heap, outIdx, maxBytesTo
       heap[outIdx++] = 0x80 | u >> 12 & 63;
       heap[outIdx++] = 0x80 | u >> 6 & 63;
       heap[outIdx++] = 0x80 | u & 63;
+      // Gotcha: if codePoint is over 0xFFFF, it is represented as a surrogate pair in UTF-16.
+      // We need to manually skip over the second code unit for correct iteration.
+      i++;
     }
   }
   // Null-terminate the pointer to the buffer.
@@ -1731,6 +1657,13 @@ var MEMFS = {
       }
     },
     lookup: function lookup(parent, name) {
+      // This error may happen quite a bit. To avoid overhead we reuse it (and
+      // suffer a lack of stack info).
+      if (!MEMFS.doesNotExistError) {
+        MEMFS.doesNotExistError = new FS.ErrnoError(44);
+        /** @suppress {checkTypes} */
+        MEMFS.doesNotExistError.stack = '<generic error, no stack>';
+      }
       throw MEMFS.doesNotExistError;
     },
     mknod: function mknod(parent, name, mode, dev) {
@@ -1889,31 +1822,30 @@ var MEMFS = {
   }
 };
 var asyncLoad = /*#__PURE__*/function () {
-  var _ref3 = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee3(url) {
+  var _ref3 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3(url) {
     var arrayBuffer;
-    return _regeneratorRuntime().wrap(function _callee3$(_context3) {
-      while (1) switch (_context3.prev = _context3.next) {
+    return _regenerator().w(function (_context3) {
+      while (1) switch (_context3.n) {
         case 0:
-          _context3.next = 2;
+          _context3.n = 1;
           return readAsync(url);
-        case 2:
-          arrayBuffer = _context3.sent;
-          return _context3.abrupt("return", new Uint8Array(arrayBuffer));
-        case 4:
-        case "end":
-          return _context3.stop();
+        case 1:
+          arrayBuffer = _context3.v;
+          return _context3.a(2, new Uint8Array(arrayBuffer));
       }
     }, _callee3);
   }));
-  return function asyncLoad(_x10) {
+  return function asyncLoad(_x0) {
     return _ref3.apply(this, arguments);
   };
 }();
-asyncLoad.isAsync = true;
-var FS_createDataFile = function FS_createDataFile(parent, name, fileData, canRead, canWrite, canOwn) {
-  FS.createDataFile(parent, name, fileData, canRead, canWrite, canOwn);
+var FS_createDataFile = function FS_createDataFile() {
+  return FS.createDataFile.apply(FS, arguments);
 };
-var preloadPlugins = Module['preloadPlugins'] || [];
+var getUniqueRunDependency = function getUniqueRunDependency(id) {
+  return id;
+};
+var preloadPlugins = [];
 var FS_handledByPreloadPlugin = function FS_handledByPreloadPlugin(byteArray, fullname, finish, onerror) {
   // Ensure plugins are ready.
   if (typeof Browser != 'undefined') Browser.init();
@@ -1989,7 +1921,6 @@ var FS = {
   ignorePermissions: true,
   filesystems: null,
   syncFSRequests: 0,
-  readFiles: {},
   ErrnoError: /*#__PURE__*/_createClass(
   // We set the `name` property to be able to identify `FS.ErrnoError`
   // - the `name` is a standard ECMA-262 property of error objects. Kind of good to have it anyway.
@@ -2133,7 +2064,15 @@ var FS = {
         }
         if (parts[i] === '..') {
           current_path = PATH.dirname(current_path);
-          current = current.parent;
+          if (FS.isRoot(current)) {
+            path = current_path + '/' + parts.slice(i + 1).join('/');
+            // We're making progress here, don't let many consecutive ..'s
+            // lead to ELOOP
+            nlinks--;
+            continue linkloop;
+          } else {
+            current = current.parent;
+          }
           continue;
         }
         current_path = PATH.join2(current_path, parts[i]);
@@ -3032,11 +2971,6 @@ var FS = {
     if (created) {
       FS.chmod(node, mode & 511);
     }
-    if (Module['logReadFiles'] && !(flags & 1)) {
-      if (!(path in FS.readFiles)) {
-        FS.readFiles[path] = 1;
-      }
-    }
     return stream;
   },
   close: function close(stream) {
@@ -3168,29 +3102,25 @@ var FS = {
     if (opts.encoding !== 'utf8' && opts.encoding !== 'binary') {
       throw new Error("Invalid encoding type \"".concat(opts.encoding, "\""));
     }
-    var ret;
     var stream = FS.open(path, opts.flags);
     var stat = FS.stat(path);
     var length = stat.size;
     var buf = new Uint8Array(length);
     FS.read(stream, buf, 0, length, 0);
     if (opts.encoding === 'utf8') {
-      ret = UTF8ArrayToString(buf);
-    } else if (opts.encoding === 'binary') {
-      ret = buf;
+      buf = UTF8ArrayToString(buf);
     }
     FS.close(stream);
-    return ret;
+    return buf;
   },
   writeFile: function writeFile(path, data) {
     var opts = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
     opts.flags = opts.flags || 577;
     var stream = FS.open(path, opts.flags, opts.mode);
     if (typeof data == 'string') {
-      var buf = new Uint8Array(lengthBytesUTF8(data) + 1);
-      var actualNumBytes = stringToUTF8Array(data, buf, 0, buf.length);
-      FS.write(stream, buf, 0, actualNumBytes, undefined, opts.canOwn);
-    } else if (ArrayBuffer.isView(data)) {
+      data = new Uint8Array(intArrayFromString(data, true));
+    }
+    if (ArrayBuffer.isView(data)) {
       FS.write(stream, data, 0, data.byteLength, undefined, opts.canOwn);
     } else {
       throw new Error('Unsupported data type');
@@ -3355,9 +3285,7 @@ var FS = {
     FS.initialized = true;
 
     // Allow Module.stdin etc. to provide defaults, if none explicitly passed to us here
-    input !== null && input !== void 0 ? input : input = Module['stdin'];
-    output !== null && output !== void 0 ? output : output = Module['stdout'];
-    error !== null && error !== void 0 ? error : error = Module['stderr'];
+
     FS.createStandardStreams(input, output, error);
   },
   quit: function quit() {
@@ -3736,14 +3664,12 @@ var FS = {
  *   maximum number of bytes to read. You can omit this parameter to scan the
  *   string until the first 0 byte. If maxBytesToRead is passed, and the string
  *   at [ptr, ptr+maxBytesToReadr[ contains a null byte in the middle, then the
- *   string will cut short at that byte index (i.e. maxBytesToRead will not
- *   produce a string of exact length [ptr, ptr+maxBytesToRead[) N.B. mixing
- *   frequent uses of UTF8ToString() with and without maxBytesToRead may throw
- *   JS JIT optimizations off, so it is worth to consider consistently using one
+ *   string will cut short at that byte index.
+ * @param {boolean=} ignoreNul - If true, the function will not stop on a NUL character.
  * @return {string}
  */
-var UTF8ToString = function UTF8ToString(ptr, maxBytesToRead) {
-  return ptr ? UTF8ArrayToString(HEAPU8, ptr, maxBytesToRead) : '';
+var UTF8ToString = function UTF8ToString(ptr, maxBytesToRead, ignoreNul) {
+  return ptr ? UTF8ArrayToString(HEAPU8, ptr, maxBytesToRead, ignoreNul) : '';
 };
 var SYSCALLS = {
   DEFAULT_POLLMASK: 5,
@@ -3792,15 +3718,15 @@ var SYSCALLS = {
   },
   writeStatFs: function writeStatFs(buf, stats) {
     HEAP32[buf + 4 >> 2] = stats.bsize;
-    HEAP32[buf + 40 >> 2] = stats.bsize;
-    HEAP32[buf + 8 >> 2] = stats.blocks;
-    HEAP32[buf + 12 >> 2] = stats.bfree;
-    HEAP32[buf + 16 >> 2] = stats.bavail;
-    HEAP32[buf + 20 >> 2] = stats.files;
-    HEAP32[buf + 24 >> 2] = stats.ffree;
-    HEAP32[buf + 28 >> 2] = stats.fsid;
-    HEAP32[buf + 44 >> 2] = stats.flags; // ST_NOSUID
-    HEAP32[buf + 36 >> 2] = stats.namelen;
+    HEAP32[buf + 60 >> 2] = stats.bsize;
+    tempI64 = [stats.blocks >>> 0, (tempDouble = stats.blocks, +Math.abs(tempDouble) >= 1.0 ? tempDouble > 0.0 ? +Math.floor(tempDouble / 4294967296.0) >>> 0 : ~~+Math.ceil((tempDouble - +(~~tempDouble >>> 0)) / 4294967296.0) >>> 0 : 0)], HEAP32[buf + 8 >> 2] = tempI64[0], HEAP32[buf + 12 >> 2] = tempI64[1];
+    tempI64 = [stats.bfree >>> 0, (tempDouble = stats.bfree, +Math.abs(tempDouble) >= 1.0 ? tempDouble > 0.0 ? +Math.floor(tempDouble / 4294967296.0) >>> 0 : ~~+Math.ceil((tempDouble - +(~~tempDouble >>> 0)) / 4294967296.0) >>> 0 : 0)], HEAP32[buf + 16 >> 2] = tempI64[0], HEAP32[buf + 20 >> 2] = tempI64[1];
+    tempI64 = [stats.bavail >>> 0, (tempDouble = stats.bavail, +Math.abs(tempDouble) >= 1.0 ? tempDouble > 0.0 ? +Math.floor(tempDouble / 4294967296.0) >>> 0 : ~~+Math.ceil((tempDouble - +(~~tempDouble >>> 0)) / 4294967296.0) >>> 0 : 0)], HEAP32[buf + 24 >> 2] = tempI64[0], HEAP32[buf + 28 >> 2] = tempI64[1];
+    tempI64 = [stats.files >>> 0, (tempDouble = stats.files, +Math.abs(tempDouble) >= 1.0 ? tempDouble > 0.0 ? +Math.floor(tempDouble / 4294967296.0) >>> 0 : ~~+Math.ceil((tempDouble - +(~~tempDouble >>> 0)) / 4294967296.0) >>> 0 : 0)], HEAP32[buf + 32 >> 2] = tempI64[0], HEAP32[buf + 36 >> 2] = tempI64[1];
+    tempI64 = [stats.ffree >>> 0, (tempDouble = stats.ffree, +Math.abs(tempDouble) >= 1.0 ? tempDouble > 0.0 ? +Math.floor(tempDouble / 4294967296.0) >>> 0 : ~~+Math.ceil((tempDouble - +(~~tempDouble >>> 0)) / 4294967296.0) >>> 0 : 0)], HEAP32[buf + 40 >> 2] = tempI64[0], HEAP32[buf + 44 >> 2] = tempI64[1];
+    HEAP32[buf + 48 >> 2] = stats.fsid;
+    HEAP32[buf + 64 >> 2] = stats.flags; // ST_NOSUID
+    HEAP32[buf + 56 >> 2] = stats.namelen;
   },
   doMsync: function doMsync(addr, stream, len, flags, offset) {
     if (!FS.isFile(stream.node.mode)) {
@@ -3916,7 +3842,7 @@ var stringToUTF8 = function stringToUTF8(str, outPtr, maxBytesToWrite) {
   return stringToUTF8Array(str, HEAPU8, outPtr, maxBytesToWrite);
 };
 var stackAlloc = function stackAlloc(sz) {
-  return _emscripten_stack_alloc(sz);
+  return __emscripten_stack_alloc(sz);
 };
 var stringToUTF8OnStack = function stringToUTF8OnStack(str) {
   var size = lengthBytesUTF8(str) + 1;
@@ -3931,24 +3857,7 @@ var runAndAbortIfError = function runAndAbortIfError(func) {
     abort(e);
   }
 };
-var sigToWasmTypes = function sigToWasmTypes(sig) {
-  var typeNames = {
-    'i': 'i32',
-    'j': 'i64',
-    'f': 'f32',
-    'd': 'f64',
-    'e': 'externref',
-    'p': 'i32'
-  };
-  var type = {
-    parameters: [],
-    results: sig[0] == 'v' ? [] : [typeNames[sig[0]]]
-  };
-  for (var i = 1; i < sig.length; ++i) {
-    type.parameters.push(typeNames[sig[i]]);
-  }
-  return type;
-};
+var runtimeKeepaliveCounter = 0;
 var runtimeKeepalivePush = function runtimeKeepalivePush() {
   runtimeKeepaliveCounter += 1;
 };
@@ -3967,30 +3876,33 @@ var Asyncify = {
       }
     }
   },
+  instrumentFunction: function instrumentFunction(original) {
+    var wrapper = function wrapper() {
+      Asyncify.exportCallStack.push(original);
+      try {
+        return original.apply(void 0, arguments);
+      } finally {
+        if (!ABORT) {
+          var top = Asyncify.exportCallStack.pop();
+          Asyncify.maybeStopUnwind();
+        }
+      }
+    };
+    Asyncify.funcWrappers.set(original, wrapper);
+    return wrapper;
+  },
   instrumentWasmExports: function instrumentWasmExports(exports) {
     var ret = {};
-    var _loop = function _loop() {
+    for (var _i3 = 0, _Object$entries2 = Object.entries(exports); _i3 < _Object$entries2.length; _i3++) {
       var _Object$entries2$_i = _slicedToArray(_Object$entries2[_i3], 2),
         x = _Object$entries2$_i[0],
         original = _Object$entries2$_i[1];
       if (typeof original == 'function') {
-        ret[x] = function () {
-          Asyncify.exportCallStack.push(x);
-          try {
-            return original.apply(void 0, arguments);
-          } finally {
-            if (!ABORT) {
-              var y = Asyncify.exportCallStack.pop();
-              Asyncify.maybeStopUnwind();
-            }
-          }
-        };
+        var wrapper = Asyncify.instrumentFunction(original);
+        ret[x] = wrapper;
       } else {
         ret[x] = original;
       }
-    };
-    for (var _i3 = 0, _Object$entries2 = Object.entries(exports); _i3 < _Object$entries2.length; _i3++) {
-      _loop();
     }
     return ret;
   },
@@ -4005,19 +3917,19 @@ var Asyncify = {
   currData: null,
   handleSleepReturnValue: 0,
   exportCallStack: [],
-  callStackNameToId: {},
-  callStackIdToName: {},
+  callstackFuncToId: new Map(),
+  callStackIdToFunc: new Map(),
+  funcWrappers: new Map(),
   callStackId: 0,
   asyncPromiseHandlers: null,
   sleepCallbacks: [],
-  getCallStackId: function getCallStackId(funcName) {
-    var id = Asyncify.callStackNameToId[funcName];
-    if (id === undefined) {
-      id = Asyncify.callStackId++;
-      Asyncify.callStackNameToId[funcName] = id;
-      Asyncify.callStackIdToName[id] = funcName;
+  getCallStackId: function getCallStackId(func) {
+    if (!Asyncify.callstackFuncToId.has(func)) {
+      var id = Asyncify.callStackId++;
+      Asyncify.callstackFuncToId.set(func, id);
+      Asyncify.callStackIdToFunc.set(id, func);
     }
-    return id;
+    return Asyncify.callstackFuncToId.get(func);
   },
   maybeStopUnwind: function maybeStopUnwind() {
     if (Asyncify.currData && Asyncify.state === Asyncify.State.Unwinding && Asyncify.exportCallStack.length === 0) {
@@ -4029,7 +3941,7 @@ var Asyncify = {
       Asyncify.state = Asyncify.State.Normal;
 
       // Keep the runtime alive so that a re-wind can be done later.
-      runAndAbortIfError(_asyncify_stop_unwind2);
+      runAndAbortIfError(_asyncify_stop_unwind);
       if (typeof Fibers != 'undefined') {
         Fibers.trampoline();
       }
@@ -4047,7 +3959,7 @@ var Asyncify = {
     // An asyncify data structure has three fields:
     //  0  current stack pos
     //  4  max stack pos
-    //  8  id of function at bottom of the call stack (callStackIdToName[id] == name of js function)
+    //  8  id of function at bottom of the call stack (callStackIdToFunc[id] == wasm func)
     //
     // The Asyncify ABI only interprets the first two fields, the rest is for the runtime.
     // We also embed a stack in the same memory region here, right next to the structure.
@@ -4066,18 +3978,14 @@ var Asyncify = {
     var rewindId = Asyncify.getCallStackId(bottomOfCallStack);
     HEAP32[ptr + 8 >> 2] = rewindId;
   },
-  getDataRewindFuncName: function getDataRewindFuncName(ptr) {
+  getDataRewindFunc: function getDataRewindFunc(ptr) {
     var id = HEAP32[ptr + 8 >> 2];
-    var name = Asyncify.callStackIdToName[id];
-    return name;
-  },
-  getDataRewindFunc: function getDataRewindFunc(name) {
-    var func = wasmExports[name];
+    var func = Asyncify.callStackIdToFunc.get(id);
     return func;
   },
   doRewind: function doRewind(ptr) {
-    var name = Asyncify.getDataRewindFuncName(ptr);
-    var func = Asyncify.getDataRewindFunc(name);
+    var original = Asyncify.getDataRewindFunc(ptr);
+    var func = Asyncify.funcWrappers.get(original);
     // Once we have rewound and the stack we no longer need to artificially
     // keep the runtime alive.
 
@@ -4103,7 +4011,7 @@ var Asyncify = {
         }
         Asyncify.state = Asyncify.State.Rewinding;
         runAndAbortIfError(function () {
-          return _asyncify_start_rewind2(Asyncify.currData);
+          return _asyncify_start_rewind(Asyncify.currData);
         });
         if (typeof MainLoop != 'undefined' && MainLoop.func) {
           MainLoop.resume();
@@ -4155,13 +4063,13 @@ var Asyncify = {
           MainLoop.pause();
         }
         runAndAbortIfError(function () {
-          return _asyncify_start_unwind2(Asyncify.currData);
+          return _asyncify_start_unwind(Asyncify.currData);
         });
       }
     } else if (Asyncify.state === Asyncify.State.Rewinding) {
       // Stop a resume.
       Asyncify.state = Asyncify.State.Normal;
-      runAndAbortIfError(_asyncify_stop_rewind2);
+      runAndAbortIfError(_asyncify_stop_rewind);
       _free(Asyncify.currData);
       Asyncify.currData = null;
       // Call all sleep callbacks now that the sleep-resume is all done.
@@ -4185,36 +4093,49 @@ MainLoop.init();
 ;
 FS.createPreloadedFile = FS_createPreloadedFile;
 FS.staticInit();
-// Set module methods based on EXPORTED_RUNTIME_METHODS
-;
-
-// This error may happen quite a bit. To avoid overhead we reuse it (and
-// suffer a lack of stack info).
-MEMFS.doesNotExistError = new FS.ErrnoError(44);
-/** @suppress {checkTypes} */
-MEMFS.doesNotExistError.stack = '<generic error, no stack>';
 ;
 // End JS library code
 
+// include: postlibrary.js
+// This file is included after the automatically-generated JS library code
+// but before the wasm module is created.
+
+{
+  // Begin ATMODULES hooks
+
+  if (Module['wasmBinary']) wasmBinary = Module['wasmBinary'];
+  // End ATMODULES hooks
+}
+
+// Begin runtime exports
+Module['setValue'] = setValue;
+Module['getValue'] = getValue;
+Module['stringToUTF8'] = stringToUTF8;
+// End runtime exports
+// Begin JS library exports
+// End JS library exports
+
+// end include: postlibrary.js
+
 var ASM_CONSTS = {
-  2593072: function _($0) {
+  2593552: function _($0) {
     console.log('C: 游戏速度已设置为: ' + $0 + '倍');
   },
-  2593135: function _() {
+  2593615: function _() {
     if (window.bayeStart) bayeStart();
   },
-  2593174: function _() {
+  2593654: function _() {
     if (window.bayeExit) bayeExit();
   },
-  2593211: function _($0) {
+  2593691: function _($0) {
     bayeFlushLcdBuffer($0);
   },
-  2593239: function _($0) {
+  2593719: function _($0) {
     if (window.lcdSetDotSize) {
       window.lcdSetDotSize($0);
     }
   },
-  2593298: function _($0) {
+  2593778: function _($0) {
     var key = UTF8ToString($0);
     var value = "";
     var filename = "baye/" + key;
@@ -4230,7 +4151,7 @@ var ASM_CONSTS = {
     }
     return 0;
   },
-  2593646: function _($0, $1) {
+  2594126: function _($0, $1) {
     var key = UTF8ToString($0);
     var value = UTF8ToString($1);
     var filename = "baye/" + key;
@@ -4240,7 +4161,7 @@ var ASM_CONSTS = {
       window.localStorage[filename] = value;
     }
   },
-  2593867: function _() {
+  2594347: function _() {
     if (window.baye == undefined) {
       window.baye = {};
     }
@@ -4249,14 +4170,14 @@ var ASM_CONSTS = {
     }
     window.baye.data = baye_bridge_value(_bayeGetGlobal());
   },
-  2594043: function _($0) {
+  2594523: function _($0) {
     if (window.baye.preScriptInit) {
       window.baye.preScriptInit();
     }
     var script = UTF8ToString($0);
     eval(script);
   },
-  2594156: function _($0, $1) {
+  2594636: function _($0, $1) {
     var name = UTF8ToString($0);
     var rv = 0;
     if (window.baye == undefined || window.baye.hooks == undefined || window.baye.hooks[name] == undefined) {
@@ -4272,7 +4193,7 @@ var ASM_CONSTS = {
     }
     return rv;
   },
-  2594508: function _($0) {
+  2594988: function _($0) {
     var name = UTF8ToString($0);
     if (window.baye && window.baye.hooks && window.baye.hooks[name]) {
       return 1;
@@ -4280,14 +4201,14 @@ var ASM_CONSTS = {
       return 0;
     }
   },
-  2594639: function _($0) {
+  2595119: function _($0) {
     var scr = UTF8ToString($0);
     eval(scr);
   },
-  2594682: function _($0) {
+  2595162: function _($0) {
     return baye.callCallback($0);
   },
-  2594716: function _() {
+  2595196: function _() {
     var now = new Date();
     return now.getTime();
   }
@@ -4310,6 +4231,10 @@ function gam_sem_delete(semid) {
 }
 function gam_sem_signal(semid) {
   var sem = Module.sems[semid];
+  if (!sem) {
+    console.warn('[gam_sem_signal] semaphore ' + semid + ' is undefined or deleted');
+    return;
+  }
   sem.cnt += 1;
   if (sem.signal) {
     sem.signal();
@@ -4319,6 +4244,11 @@ function gam_sem_signal(semid) {
 function gam_sem_wait(semid) {
   return Asyncify.handleSleep(function (wakeUp) {
     var sem = Module.sems[semid];
+    if (!sem) {
+      console.warn('[gam_sem_wait] semaphore ' + semid + ' is undefined or deleted');
+      setTimeout(wakeUp, 0);
+      return;
+    }
     function signal() {
       sem.cnt -= 1;
       setTimeout(wakeUp, 0);
@@ -4329,6 +4259,108 @@ function gam_sem_wait(semid) {
       sem.signal = signal;
     }
   });
+}
+
+// Imports from the Wasm binary.
+var _bayeSendKey, _bayeSendTouchEvent, _bayeSetLcdSize, _bayeSetDebug, _bayeGetCurrentPeriod, _bayeCityAddGoods, _bayeCityDelGoods, _Value_get_type, _Value_get_def, _Value_get_addr, _Value_get_u8_value, _Value_set_u8_value, _Value_get_u16_value, _Value_set_u16_value, _Value_get_u32_value, _Value_set_u32_value, _Object_get_field_count, _Object_get_field_by_index, _Field_get_name, _Field_get_value, _Field_get_type, _ValueDef_get_type, _baye_get_u8_value, _baye_set_u8_value, _baye_get_u16_value, _baye_set_u16_value, _baye_get_u32_value, _baye_set_u32_value, _ValueDef_get_field_count, _ValueDef_get_field_by_index, _ValueDef_get_array_length, _ValueDef_get_size, _ValueDef_get_array_subdef, _bayeGetPersonName, _bayeGetToolName, _bayeGetSkillName, _bayeGetCityName, _bayeStrLen, _bayeGetGlobal, _bayeGetCustomData, _bayeSetCustomData, _bayeScriptInit, _bayeRand, _bayeSRand, _bayeGetSeed, _bayeLevelUp, _bayeOrderNeedMoney, _bayeOrderComsumeMoney, _bayeFgtGetGenTer, _bayePutPersonInCity, _bayePutToolInCity, _bayeDeletePersonInCity, _bayeDeleteToolInCity, _bayeGetArmType, _bayeGetGBKBuffer, _bayeLcdDrawImage, _bayeLcdDrawText, _bayeLcdClearRect, _bayeLcdRevertRect, _bayeLcdDot, _bayeLcdDrawLine, _bayeLcdDrawRect, _bayeGameEnvInit, _bayeSaveScreen, _bayeRestoreScreen, _bayeGetPersonCount, _bayeAlloc, _bayePrintGC, _bayeGCCheckAll, _bayeLoadPeriod, _bayeSetFont, _bayeSetFontEn, _bayeClearFontCache, _bayeGetSpeed, _bayeSetSpeed, _main, _free, _SetAgricultureMultiplier, _SetCommerceMultiplier, _malloc, __emscripten_tempret_set, __emscripten_stack_restore, __emscripten_stack_alloc, _emscripten_stack_get_current, dynCall_vi, dynCall_iii, dynCall_iiii, dynCall_vii, dynCall_v, dynCall_ii, dynCall_iiiii, dynCall_jiji, dynCall_iidiiii, _asyncify_start_unwind, _asyncify_stop_unwind, _asyncify_start_rewind, _asyncify_stop_rewind;
+function assignWasmExports(wasmExports) {
+  Module['_bayeSendKey'] = _bayeSendKey = wasmExports['bayeSendKey'];
+  Module['_bayeSendTouchEvent'] = _bayeSendTouchEvent = wasmExports['bayeSendTouchEvent'];
+  Module['_bayeSetLcdSize'] = _bayeSetLcdSize = wasmExports['bayeSetLcdSize'];
+  Module['_bayeSetDebug'] = _bayeSetDebug = wasmExports['bayeSetDebug'];
+  Module['_bayeGetCurrentPeriod'] = _bayeGetCurrentPeriod = wasmExports['bayeGetCurrentPeriod'];
+  Module['_bayeCityAddGoods'] = _bayeCityAddGoods = wasmExports['bayeCityAddGoods'];
+  Module['_bayeCityDelGoods'] = _bayeCityDelGoods = wasmExports['bayeCityDelGoods'];
+  Module['_Value_get_type'] = _Value_get_type = wasmExports['Value_get_type'];
+  Module['_Value_get_def'] = _Value_get_def = wasmExports['Value_get_def'];
+  Module['_Value_get_addr'] = _Value_get_addr = wasmExports['Value_get_addr'];
+  Module['_Value_get_u8_value'] = _Value_get_u8_value = wasmExports['Value_get_u8_value'];
+  Module['_Value_set_u8_value'] = _Value_set_u8_value = wasmExports['Value_set_u8_value'];
+  Module['_Value_get_u16_value'] = _Value_get_u16_value = wasmExports['Value_get_u16_value'];
+  Module['_Value_set_u16_value'] = _Value_set_u16_value = wasmExports['Value_set_u16_value'];
+  Module['_Value_get_u32_value'] = _Value_get_u32_value = wasmExports['Value_get_u32_value'];
+  Module['_Value_set_u32_value'] = _Value_set_u32_value = wasmExports['Value_set_u32_value'];
+  Module['_Object_get_field_count'] = _Object_get_field_count = wasmExports['Object_get_field_count'];
+  Module['_Object_get_field_by_index'] = _Object_get_field_by_index = wasmExports['Object_get_field_by_index'];
+  Module['_Field_get_name'] = _Field_get_name = wasmExports['Field_get_name'];
+  Module['_Field_get_value'] = _Field_get_value = wasmExports['Field_get_value'];
+  Module['_Field_get_type'] = _Field_get_type = wasmExports['Field_get_type'];
+  Module['_ValueDef_get_type'] = _ValueDef_get_type = wasmExports['ValueDef_get_type'];
+  Module['_baye_get_u8_value'] = _baye_get_u8_value = wasmExports['baye_get_u8_value'];
+  Module['_baye_set_u8_value'] = _baye_set_u8_value = wasmExports['baye_set_u8_value'];
+  Module['_baye_get_u16_value'] = _baye_get_u16_value = wasmExports['baye_get_u16_value'];
+  Module['_baye_set_u16_value'] = _baye_set_u16_value = wasmExports['baye_set_u16_value'];
+  Module['_baye_get_u32_value'] = _baye_get_u32_value = wasmExports['baye_get_u32_value'];
+  Module['_baye_set_u32_value'] = _baye_set_u32_value = wasmExports['baye_set_u32_value'];
+  Module['_ValueDef_get_field_count'] = _ValueDef_get_field_count = wasmExports['ValueDef_get_field_count'];
+  Module['_ValueDef_get_field_by_index'] = _ValueDef_get_field_by_index = wasmExports['ValueDef_get_field_by_index'];
+  Module['_ValueDef_get_array_length'] = _ValueDef_get_array_length = wasmExports['ValueDef_get_array_length'];
+  Module['_ValueDef_get_size'] = _ValueDef_get_size = wasmExports['ValueDef_get_size'];
+  Module['_ValueDef_get_array_subdef'] = _ValueDef_get_array_subdef = wasmExports['ValueDef_get_array_subdef'];
+  Module['_bayeGetPersonName'] = _bayeGetPersonName = wasmExports['bayeGetPersonName'];
+  Module['_bayeGetToolName'] = _bayeGetToolName = wasmExports['bayeGetToolName'];
+  Module['_bayeGetSkillName'] = _bayeGetSkillName = wasmExports['bayeGetSkillName'];
+  Module['_bayeGetCityName'] = _bayeGetCityName = wasmExports['bayeGetCityName'];
+  Module['_bayeStrLen'] = _bayeStrLen = wasmExports['bayeStrLen'];
+  Module['_bayeGetGlobal'] = _bayeGetGlobal = wasmExports['bayeGetGlobal'];
+  Module['_bayeGetCustomData'] = _bayeGetCustomData = wasmExports['bayeGetCustomData'];
+  Module['_bayeSetCustomData'] = _bayeSetCustomData = wasmExports['bayeSetCustomData'];
+  Module['_bayeScriptInit'] = _bayeScriptInit = wasmExports['bayeScriptInit'];
+  Module['_bayeRand'] = _bayeRand = wasmExports['bayeRand'];
+  Module['_bayeSRand'] = _bayeSRand = wasmExports['bayeSRand'];
+  Module['_bayeGetSeed'] = _bayeGetSeed = wasmExports['bayeGetSeed'];
+  Module['_bayeLevelUp'] = _bayeLevelUp = wasmExports['bayeLevelUp'];
+  Module['_bayeOrderNeedMoney'] = _bayeOrderNeedMoney = wasmExports['bayeOrderNeedMoney'];
+  Module['_bayeOrderComsumeMoney'] = _bayeOrderComsumeMoney = wasmExports['bayeOrderComsumeMoney'];
+  Module['_bayeFgtGetGenTer'] = _bayeFgtGetGenTer = wasmExports['bayeFgtGetGenTer'];
+  Module['_bayePutPersonInCity'] = _bayePutPersonInCity = wasmExports['bayePutPersonInCity'];
+  Module['_bayePutToolInCity'] = _bayePutToolInCity = wasmExports['bayePutToolInCity'];
+  Module['_bayeDeletePersonInCity'] = _bayeDeletePersonInCity = wasmExports['bayeDeletePersonInCity'];
+  Module['_bayeDeleteToolInCity'] = _bayeDeleteToolInCity = wasmExports['bayeDeleteToolInCity'];
+  Module['_bayeGetArmType'] = _bayeGetArmType = wasmExports['bayeGetArmType'];
+  Module['_bayeGetGBKBuffer'] = _bayeGetGBKBuffer = wasmExports['bayeGetGBKBuffer'];
+  Module['_bayeLcdDrawImage'] = _bayeLcdDrawImage = wasmExports['bayeLcdDrawImage'];
+  Module['_bayeLcdDrawText'] = _bayeLcdDrawText = wasmExports['bayeLcdDrawText'];
+  Module['_bayeLcdClearRect'] = _bayeLcdClearRect = wasmExports['bayeLcdClearRect'];
+  Module['_bayeLcdRevertRect'] = _bayeLcdRevertRect = wasmExports['bayeLcdRevertRect'];
+  Module['_bayeLcdDot'] = _bayeLcdDot = wasmExports['bayeLcdDot'];
+  Module['_bayeLcdDrawLine'] = _bayeLcdDrawLine = wasmExports['bayeLcdDrawLine'];
+  Module['_bayeLcdDrawRect'] = _bayeLcdDrawRect = wasmExports['bayeLcdDrawRect'];
+  Module['_bayeGameEnvInit'] = _bayeGameEnvInit = wasmExports['bayeGameEnvInit'];
+  Module['_bayeSaveScreen'] = _bayeSaveScreen = wasmExports['bayeSaveScreen'];
+  Module['_bayeRestoreScreen'] = _bayeRestoreScreen = wasmExports['bayeRestoreScreen'];
+  Module['_bayeGetPersonCount'] = _bayeGetPersonCount = wasmExports['bayeGetPersonCount'];
+  Module['_bayeAlloc'] = _bayeAlloc = wasmExports['bayeAlloc'];
+  Module['_bayePrintGC'] = _bayePrintGC = wasmExports['bayePrintGC'];
+  Module['_bayeGCCheckAll'] = _bayeGCCheckAll = wasmExports['bayeGCCheckAll'];
+  Module['_bayeLoadPeriod'] = _bayeLoadPeriod = wasmExports['bayeLoadPeriod'];
+  Module['_bayeSetFont'] = _bayeSetFont = wasmExports['bayeSetFont'];
+  Module['_bayeSetFontEn'] = _bayeSetFontEn = wasmExports['bayeSetFontEn'];
+  Module['_bayeClearFontCache'] = _bayeClearFontCache = wasmExports['bayeClearFontCache'];
+  Module['_bayeGetSpeed'] = _bayeGetSpeed = wasmExports['bayeGetSpeed'];
+  Module['_bayeSetSpeed'] = _bayeSetSpeed = wasmExports['bayeSetSpeed'];
+  Module['_main'] = _main = wasmExports['__main_argc_argv'];
+  Module['_free'] = _free = wasmExports['free'];
+  Module['_SetAgricultureMultiplier'] = _SetAgricultureMultiplier = wasmExports['SetAgricultureMultiplier'];
+  Module['_SetCommerceMultiplier'] = _SetCommerceMultiplier = wasmExports['SetCommerceMultiplier'];
+  Module['_malloc'] = _malloc = wasmExports['malloc'];
+  __emscripten_tempret_set = wasmExports['_emscripten_tempret_set'];
+  __emscripten_stack_restore = wasmExports['_emscripten_stack_restore'];
+  __emscripten_stack_alloc = wasmExports['_emscripten_stack_alloc'];
+  _emscripten_stack_get_current = wasmExports['emscripten_stack_get_current'];
+  dynCalls['vi'] = dynCall_vi = wasmExports['dynCall_vi'];
+  dynCalls['iii'] = dynCall_iii = wasmExports['dynCall_iii'];
+  dynCalls['iiii'] = dynCall_iiii = wasmExports['dynCall_iiii'];
+  dynCalls['vii'] = dynCall_vii = wasmExports['dynCall_vii'];
+  dynCalls['v'] = dynCall_v = wasmExports['dynCall_v'];
+  dynCalls['ii'] = dynCall_ii = wasmExports['dynCall_ii'];
+  dynCalls['iiiii'] = dynCall_iiiii = wasmExports['dynCall_iiiii'];
+  dynCalls['jiji'] = dynCall_jiji = wasmExports['dynCall_jiji'];
+  dynCalls['iidiiii'] = dynCall_iidiiii = wasmExports['dynCall_iidiiii'];
+  _asyncify_start_unwind = wasmExports['asyncify_start_unwind'];
+  _asyncify_stop_unwind = wasmExports['asyncify_stop_unwind'];
+  _asyncify_start_rewind = wasmExports['asyncify_start_rewind'];
+  _asyncify_stop_rewind = wasmExports['asyncify_stop_rewind'];
 }
 var wasmImports = {
   /** @export */
@@ -4360,307 +4392,10 @@ var wasmImports = {
 };
 var wasmExports;
 createWasm();
-var _wasm_call_ctors = function ___wasm_call_ctors() {
-  return (_wasm_call_ctors = wasmExports['__wasm_call_ctors'])();
-};
-var _bayeSendKey = Module['_bayeSendKey'] = function (a0) {
-  return (_bayeSendKey = Module['_bayeSendKey'] = wasmExports['bayeSendKey'])(a0);
-};
-var _bayeSendTouchEvent = Module['_bayeSendTouchEvent'] = function (a0, a1, a2) {
-  return (_bayeSendTouchEvent = Module['_bayeSendTouchEvent'] = wasmExports['bayeSendTouchEvent'])(a0, a1, a2);
-};
-var _bayeSetLcdSize = Module['_bayeSetLcdSize'] = function (a0, a1) {
-  return (_bayeSetLcdSize = Module['_bayeSetLcdSize'] = wasmExports['bayeSetLcdSize'])(a0, a1);
-};
-var _bayeSetDebug = Module['_bayeSetDebug'] = function (a0) {
-  return (_bayeSetDebug = Module['_bayeSetDebug'] = wasmExports['bayeSetDebug'])(a0);
-};
-var _bayeGetCurrentPeriod = Module['_bayeGetCurrentPeriod'] = function () {
-  return (_bayeGetCurrentPeriod = Module['_bayeGetCurrentPeriod'] = wasmExports['bayeGetCurrentPeriod'])();
-};
-var _bayeCityAddGoods = Module['_bayeCityAddGoods'] = function (a0, a1) {
-  return (_bayeCityAddGoods = Module['_bayeCityAddGoods'] = wasmExports['bayeCityAddGoods'])(a0, a1);
-};
-var _bayeCityDelGoods = Module['_bayeCityDelGoods'] = function (a0, a1) {
-  return (_bayeCityDelGoods = Module['_bayeCityDelGoods'] = wasmExports['bayeCityDelGoods'])(a0, a1);
-};
-var _Value_get_type = Module['_Value_get_type'] = function (a0) {
-  return (_Value_get_type = Module['_Value_get_type'] = wasmExports['Value_get_type'])(a0);
-};
-var _Value_get_def = Module['_Value_get_def'] = function (a0) {
-  return (_Value_get_def = Module['_Value_get_def'] = wasmExports['Value_get_def'])(a0);
-};
-var _Value_get_addr = Module['_Value_get_addr'] = function (a0) {
-  return (_Value_get_addr = Module['_Value_get_addr'] = wasmExports['Value_get_addr'])(a0);
-};
-var _Value_get_u8_value = Module['_Value_get_u8_value'] = function (a0) {
-  return (_Value_get_u8_value = Module['_Value_get_u8_value'] = wasmExports['Value_get_u8_value'])(a0);
-};
-var _Value_set_u8_value = Module['_Value_set_u8_value'] = function (a0, a1) {
-  return (_Value_set_u8_value = Module['_Value_set_u8_value'] = wasmExports['Value_set_u8_value'])(a0, a1);
-};
-var _Value_get_u16_value = Module['_Value_get_u16_value'] = function (a0) {
-  return (_Value_get_u16_value = Module['_Value_get_u16_value'] = wasmExports['Value_get_u16_value'])(a0);
-};
-var _Value_set_u16_value = Module['_Value_set_u16_value'] = function (a0, a1) {
-  return (_Value_set_u16_value = Module['_Value_set_u16_value'] = wasmExports['Value_set_u16_value'])(a0, a1);
-};
-var _Value_get_u32_value = Module['_Value_get_u32_value'] = function (a0) {
-  return (_Value_get_u32_value = Module['_Value_get_u32_value'] = wasmExports['Value_get_u32_value'])(a0);
-};
-var _Value_set_u32_value = Module['_Value_set_u32_value'] = function (a0, a1) {
-  return (_Value_set_u32_value = Module['_Value_set_u32_value'] = wasmExports['Value_set_u32_value'])(a0, a1);
-};
-var _Object_get_field_count = Module['_Object_get_field_count'] = function (a0) {
-  return (_Object_get_field_count = Module['_Object_get_field_count'] = wasmExports['Object_get_field_count'])(a0);
-};
-var _Object_get_field_by_index = Module['_Object_get_field_by_index'] = function (a0, a1) {
-  return (_Object_get_field_by_index = Module['_Object_get_field_by_index'] = wasmExports['Object_get_field_by_index'])(a0, a1);
-};
-var _Field_get_name = Module['_Field_get_name'] = function (a0) {
-  return (_Field_get_name = Module['_Field_get_name'] = wasmExports['Field_get_name'])(a0);
-};
-var _Field_get_value = Module['_Field_get_value'] = function (a0) {
-  return (_Field_get_value = Module['_Field_get_value'] = wasmExports['Field_get_value'])(a0);
-};
-var _Field_get_type = Module['_Field_get_type'] = function (a0) {
-  return (_Field_get_type = Module['_Field_get_type'] = wasmExports['Field_get_type'])(a0);
-};
-var _ValueDef_get_type = Module['_ValueDef_get_type'] = function (a0) {
-  return (_ValueDef_get_type = Module['_ValueDef_get_type'] = wasmExports['ValueDef_get_type'])(a0);
-};
-var _baye_get_u8_value = Module['_baye_get_u8_value'] = function (a0) {
-  return (_baye_get_u8_value = Module['_baye_get_u8_value'] = wasmExports['baye_get_u8_value'])(a0);
-};
-var _baye_set_u8_value = Module['_baye_set_u8_value'] = function (a0, a1) {
-  return (_baye_set_u8_value = Module['_baye_set_u8_value'] = wasmExports['baye_set_u8_value'])(a0, a1);
-};
-var _baye_get_u16_value = Module['_baye_get_u16_value'] = function (a0) {
-  return (_baye_get_u16_value = Module['_baye_get_u16_value'] = wasmExports['baye_get_u16_value'])(a0);
-};
-var _baye_set_u16_value = Module['_baye_set_u16_value'] = function (a0, a1) {
-  return (_baye_set_u16_value = Module['_baye_set_u16_value'] = wasmExports['baye_set_u16_value'])(a0, a1);
-};
-var _baye_get_u32_value = Module['_baye_get_u32_value'] = function (a0) {
-  return (_baye_get_u32_value = Module['_baye_get_u32_value'] = wasmExports['baye_get_u32_value'])(a0);
-};
-var _baye_set_u32_value = Module['_baye_set_u32_value'] = function (a0, a1) {
-  return (_baye_set_u32_value = Module['_baye_set_u32_value'] = wasmExports['baye_set_u32_value'])(a0, a1);
-};
-var _ValueDef_get_field_count = Module['_ValueDef_get_field_count'] = function (a0) {
-  return (_ValueDef_get_field_count = Module['_ValueDef_get_field_count'] = wasmExports['ValueDef_get_field_count'])(a0);
-};
-var _ValueDef_get_field_by_index = Module['_ValueDef_get_field_by_index'] = function (a0, a1) {
-  return (_ValueDef_get_field_by_index = Module['_ValueDef_get_field_by_index'] = wasmExports['ValueDef_get_field_by_index'])(a0, a1);
-};
-var _ValueDef_get_array_length = Module['_ValueDef_get_array_length'] = function (a0) {
-  return (_ValueDef_get_array_length = Module['_ValueDef_get_array_length'] = wasmExports['ValueDef_get_array_length'])(a0);
-};
-var _ValueDef_get_size = Module['_ValueDef_get_size'] = function (a0) {
-  return (_ValueDef_get_size = Module['_ValueDef_get_size'] = wasmExports['ValueDef_get_size'])(a0);
-};
-var _ValueDef_get_array_subdef = Module['_ValueDef_get_array_subdef'] = function (a0) {
-  return (_ValueDef_get_array_subdef = Module['_ValueDef_get_array_subdef'] = wasmExports['ValueDef_get_array_subdef'])(a0);
-};
-var _bayeGetPersonName = Module['_bayeGetPersonName'] = function (a0) {
-  return (_bayeGetPersonName = Module['_bayeGetPersonName'] = wasmExports['bayeGetPersonName'])(a0);
-};
-var _bayeGetToolName = Module['_bayeGetToolName'] = function (a0) {
-  return (_bayeGetToolName = Module['_bayeGetToolName'] = wasmExports['bayeGetToolName'])(a0);
-};
-var _bayeGetSkillName = Module['_bayeGetSkillName'] = function (a0) {
-  return (_bayeGetSkillName = Module['_bayeGetSkillName'] = wasmExports['bayeGetSkillName'])(a0);
-};
-var _bayeGetCityName = Module['_bayeGetCityName'] = function (a0) {
-  return (_bayeGetCityName = Module['_bayeGetCityName'] = wasmExports['bayeGetCityName'])(a0);
-};
-var _bayeStrLen = Module['_bayeStrLen'] = function (a0) {
-  return (_bayeStrLen = Module['_bayeStrLen'] = wasmExports['bayeStrLen'])(a0);
-};
-var _bayeGetGlobal = Module['_bayeGetGlobal'] = function () {
-  return (_bayeGetGlobal = Module['_bayeGetGlobal'] = wasmExports['bayeGetGlobal'])();
-};
-var _bayeGetCustomData = Module['_bayeGetCustomData'] = function () {
-  return (_bayeGetCustomData = Module['_bayeGetCustomData'] = wasmExports['bayeGetCustomData'])();
-};
-var _bayeSetCustomData = Module['_bayeSetCustomData'] = function (a0) {
-  return (_bayeSetCustomData = Module['_bayeSetCustomData'] = wasmExports['bayeSetCustomData'])(a0);
-};
-var _bayeScriptInit = Module['_bayeScriptInit'] = function () {
-  return (_bayeScriptInit = Module['_bayeScriptInit'] = wasmExports['bayeScriptInit'])();
-};
-var _bayeRand = Module['_bayeRand'] = function () {
-  return (_bayeRand = Module['_bayeRand'] = wasmExports['bayeRand'])();
-};
-var _bayeSRand = Module['_bayeSRand'] = function (a0) {
-  return (_bayeSRand = Module['_bayeSRand'] = wasmExports['bayeSRand'])(a0);
-};
-var _bayeGetSeed = Module['_bayeGetSeed'] = function () {
-  return (_bayeGetSeed = Module['_bayeGetSeed'] = wasmExports['bayeGetSeed'])();
-};
-var _bayeLevelUp = Module['_bayeLevelUp'] = function (a0) {
-  return (_bayeLevelUp = Module['_bayeLevelUp'] = wasmExports['bayeLevelUp'])(a0);
-};
-var _bayeOrderNeedMoney = Module['_bayeOrderNeedMoney'] = function (a0) {
-  return (_bayeOrderNeedMoney = Module['_bayeOrderNeedMoney'] = wasmExports['bayeOrderNeedMoney'])(a0);
-};
-var _bayeOrderComsumeMoney = Module['_bayeOrderComsumeMoney'] = function (a0, a1) {
-  return (_bayeOrderComsumeMoney = Module['_bayeOrderComsumeMoney'] = wasmExports['bayeOrderComsumeMoney'])(a0, a1);
-};
-var _bayeFgtGetGenTer = Module['_bayeFgtGetGenTer'] = function (a0) {
-  return (_bayeFgtGetGenTer = Module['_bayeFgtGetGenTer'] = wasmExports['bayeFgtGetGenTer'])(a0);
-};
-var _bayePutPersonInCity = Module['_bayePutPersonInCity'] = function (a0, a1) {
-  return (_bayePutPersonInCity = Module['_bayePutPersonInCity'] = wasmExports['bayePutPersonInCity'])(a0, a1);
-};
-var _bayePutToolInCity = Module['_bayePutToolInCity'] = function (a0, a1, a2) {
-  return (_bayePutToolInCity = Module['_bayePutToolInCity'] = wasmExports['bayePutToolInCity'])(a0, a1, a2);
-};
-var _bayeDeletePersonInCity = Module['_bayeDeletePersonInCity'] = function (a0, a1) {
-  return (_bayeDeletePersonInCity = Module['_bayeDeletePersonInCity'] = wasmExports['bayeDeletePersonInCity'])(a0, a1);
-};
-var _bayeDeleteToolInCity = Module['_bayeDeleteToolInCity'] = function (a0, a1) {
-  return (_bayeDeleteToolInCity = Module['_bayeDeleteToolInCity'] = wasmExports['bayeDeleteToolInCity'])(a0, a1);
-};
-var _bayeGetArmType = Module['_bayeGetArmType'] = function (a0) {
-  return (_bayeGetArmType = Module['_bayeGetArmType'] = wasmExports['bayeGetArmType'])(a0);
-};
-var _bayeGetGBKBuffer = Module['_bayeGetGBKBuffer'] = function () {
-  return (_bayeGetGBKBuffer = Module['_bayeGetGBKBuffer'] = wasmExports['bayeGetGBKBuffer'])();
-};
-var _bayeLcdDrawImage = Module['_bayeLcdDrawImage'] = function (a0, a1, a2, a3, a4, a5) {
-  return (_bayeLcdDrawImage = Module['_bayeLcdDrawImage'] = wasmExports['bayeLcdDrawImage'])(a0, a1, a2, a3, a4, a5);
-};
-var _bayeLcdDrawText = Module['_bayeLcdDrawText'] = function (a0, a1, a2, a3) {
-  return (_bayeLcdDrawText = Module['_bayeLcdDrawText'] = wasmExports['bayeLcdDrawText'])(a0, a1, a2, a3);
-};
-var _bayeLcdClearRect = Module['_bayeLcdClearRect'] = function (a0, a1, a2, a3, a4) {
-  return (_bayeLcdClearRect = Module['_bayeLcdClearRect'] = wasmExports['bayeLcdClearRect'])(a0, a1, a2, a3, a4);
-};
-var _bayeLcdRevertRect = Module['_bayeLcdRevertRect'] = function (a0, a1, a2, a3, a4) {
-  return (_bayeLcdRevertRect = Module['_bayeLcdRevertRect'] = wasmExports['bayeLcdRevertRect'])(a0, a1, a2, a3, a4);
-};
-var _bayeLcdDot = Module['_bayeLcdDot'] = function (a0, a1, a2, a3) {
-  return (_bayeLcdDot = Module['_bayeLcdDot'] = wasmExports['bayeLcdDot'])(a0, a1, a2, a3);
-};
-var _bayeLcdDrawLine = Module['_bayeLcdDrawLine'] = function (a0, a1, a2, a3, a4, a5) {
-  return (_bayeLcdDrawLine = Module['_bayeLcdDrawLine'] = wasmExports['bayeLcdDrawLine'])(a0, a1, a2, a3, a4, a5);
-};
-var _bayeLcdDrawRect = Module['_bayeLcdDrawRect'] = function (a0, a1, a2, a3, a4, a5) {
-  return (_bayeLcdDrawRect = Module['_bayeLcdDrawRect'] = wasmExports['bayeLcdDrawRect'])(a0, a1, a2, a3, a4, a5);
-};
-var _bayeGameEnvInit = Module['_bayeGameEnvInit'] = function () {
-  return (_bayeGameEnvInit = Module['_bayeGameEnvInit'] = wasmExports['bayeGameEnvInit'])();
-};
-var _bayeSaveScreen = Module['_bayeSaveScreen'] = function () {
-  return (_bayeSaveScreen = Module['_bayeSaveScreen'] = wasmExports['bayeSaveScreen'])();
-};
-var _bayeRestoreScreen = Module['_bayeRestoreScreen'] = function () {
-  return (_bayeRestoreScreen = Module['_bayeRestoreScreen'] = wasmExports['bayeRestoreScreen'])();
-};
-var _bayeGetPersonCount = Module['_bayeGetPersonCount'] = function () {
-  return (_bayeGetPersonCount = Module['_bayeGetPersonCount'] = wasmExports['bayeGetPersonCount'])();
-};
-var _bayeAlloc = Module['_bayeAlloc'] = function (a0) {
-  return (_bayeAlloc = Module['_bayeAlloc'] = wasmExports['bayeAlloc'])(a0);
-};
-var _bayePrintGC = Module['_bayePrintGC'] = function () {
-  return (_bayePrintGC = Module['_bayePrintGC'] = wasmExports['bayePrintGC'])();
-};
-var _bayeGCCheckAll = Module['_bayeGCCheckAll'] = function () {
-  return (_bayeGCCheckAll = Module['_bayeGCCheckAll'] = wasmExports['bayeGCCheckAll'])();
-};
-var _bayeLoadPeriod = Module['_bayeLoadPeriod'] = function (a0) {
-  return (_bayeLoadPeriod = Module['_bayeLoadPeriod'] = wasmExports['bayeLoadPeriod'])(a0);
-};
-var _bayeSetFont = Module['_bayeSetFont'] = function (a0) {
-  return (_bayeSetFont = Module['_bayeSetFont'] = wasmExports['bayeSetFont'])(a0);
-};
-var _bayeSetFontEn = Module['_bayeSetFontEn'] = function (a0) {
-  return (_bayeSetFontEn = Module['_bayeSetFontEn'] = wasmExports['bayeSetFontEn'])(a0);
-};
-var _bayeClearFontCache = Module['_bayeClearFontCache'] = function () {
-  return (_bayeClearFontCache = Module['_bayeClearFontCache'] = wasmExports['bayeClearFontCache'])();
-};
-var _bayeGetSpeed = Module['_bayeGetSpeed'] = function () {
-  return (_bayeGetSpeed = Module['_bayeGetSpeed'] = wasmExports['bayeGetSpeed'])();
-};
-var _bayeSetSpeed = Module['_bayeSetSpeed'] = function (a0) {
-  return (_bayeSetSpeed = Module['_bayeSetSpeed'] = wasmExports['bayeSetSpeed'])(a0);
-};
-var _main = Module['_main'] = function (a0, a1) {
-  return (_main = Module['_main'] = wasmExports['__main_argc_argv'])(a0, a1);
-};
-var _free = Module['_free'] = function (a0) {
-  return (_free = Module['_free'] = wasmExports['free'])(a0);
-};
-var _SetAgricultureMultiplier = Module['_SetAgricultureMultiplier'] = function (a0) {
-  return (_SetAgricultureMultiplier = Module['_SetAgricultureMultiplier'] = wasmExports['SetAgricultureMultiplier'])(a0);
-};
-var _SetCommerceMultiplier = Module['_SetCommerceMultiplier'] = function (a0) {
-  return (_SetCommerceMultiplier = Module['_SetCommerceMultiplier'] = wasmExports['SetCommerceMultiplier'])(a0);
-};
-var _malloc = Module['_malloc'] = function (a0) {
-  return (_malloc = Module['_malloc'] = wasmExports['malloc'])(a0);
-};
-var _emscripten_tempret_set = function __emscripten_tempret_set(a0) {
-  return (_emscripten_tempret_set = wasmExports['_emscripten_tempret_set'])(a0);
-};
-var _emscripten_stack_restore = function __emscripten_stack_restore(a0) {
-  return (_emscripten_stack_restore = wasmExports['_emscripten_stack_restore'])(a0);
-};
-var _emscripten_stack_alloc = function __emscripten_stack_alloc(a0) {
-  return (_emscripten_stack_alloc = wasmExports['_emscripten_stack_alloc'])(a0);
-};
-var _emscripten_stack_get_current2 = function _emscripten_stack_get_current() {
-  return (_emscripten_stack_get_current2 = wasmExports['emscripten_stack_get_current'])();
-};
-var dynCall_vi = Module['dynCall_vi'] = function (a0, a1) {
-  return (dynCall_vi = Module['dynCall_vi'] = wasmExports['dynCall_vi'])(a0, a1);
-};
-var dynCall_iii = Module['dynCall_iii'] = function (a0, a1, a2) {
-  return (dynCall_iii = Module['dynCall_iii'] = wasmExports['dynCall_iii'])(a0, a1, a2);
-};
-var dynCall_iiii = Module['dynCall_iiii'] = function (a0, a1, a2, a3) {
-  return (dynCall_iiii = Module['dynCall_iiii'] = wasmExports['dynCall_iiii'])(a0, a1, a2, a3);
-};
-var dynCall_vii = Module['dynCall_vii'] = function (a0, a1, a2) {
-  return (dynCall_vii = Module['dynCall_vii'] = wasmExports['dynCall_vii'])(a0, a1, a2);
-};
-var dynCall_v = Module['dynCall_v'] = function (a0) {
-  return (dynCall_v = Module['dynCall_v'] = wasmExports['dynCall_v'])(a0);
-};
-var dynCall_ii = Module['dynCall_ii'] = function (a0, a1) {
-  return (dynCall_ii = Module['dynCall_ii'] = wasmExports['dynCall_ii'])(a0, a1);
-};
-var dynCall_iiiii = Module['dynCall_iiiii'] = function (a0, a1, a2, a3, a4) {
-  return (dynCall_iiiii = Module['dynCall_iiiii'] = wasmExports['dynCall_iiiii'])(a0, a1, a2, a3, a4);
-};
-var dynCall_jiji = Module['dynCall_jiji'] = function (a0, a1, a2, a3, a4) {
-  return (dynCall_jiji = Module['dynCall_jiji'] = wasmExports['dynCall_jiji'])(a0, a1, a2, a3, a4);
-};
-var dynCall_iidiiii = Module['dynCall_iidiiii'] = function (a0, a1, a2, a3, a4, a5, a6) {
-  return (dynCall_iidiiii = Module['dynCall_iidiiii'] = wasmExports['dynCall_iidiiii'])(a0, a1, a2, a3, a4, a5, a6);
-};
-var _asyncify_start_unwind2 = function _asyncify_start_unwind(a0) {
-  return (_asyncify_start_unwind2 = wasmExports['asyncify_start_unwind'])(a0);
-};
-var _asyncify_stop_unwind2 = function _asyncify_stop_unwind() {
-  return (_asyncify_stop_unwind2 = wasmExports['asyncify_stop_unwind'])();
-};
-var _asyncify_start_rewind2 = function _asyncify_start_rewind(a0) {
-  return (_asyncify_start_rewind2 = wasmExports['asyncify_start_rewind'])(a0);
-};
-var _asyncify_stop_rewind2 = function _asyncify_stop_rewind() {
-  return (_asyncify_stop_rewind2 = wasmExports['asyncify_stop_rewind'])();
-};
 
 // include: postamble.js
 // === Auto-generated postamble setup entry stuff ===
 
-Module['setValue'] = setValue;
-Module['getValue'] = getValue;
-Module['stringToUTF8'] = stringToUTF8;
 function callMain() {
   var args = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
   var entryFunction = _main;
@@ -4705,28 +4440,16 @@ function run() {
     initRuntime();
     preMain();
     (_Module$onRuntimeInit = Module['onRuntimeInitialized']) === null || _Module$onRuntimeInit === void 0 || _Module$onRuntimeInit.call(Module);
-    var noInitialRun = Module['noInitialRun'];
+    var noInitialRun = Module['noInitialRun'] || false;
     if (!noInitialRun) callMain(args);
     postRun();
   }
-  if (Module['setStatus']) {
-    Module['setStatus']('Running...');
-    setTimeout(function () {
-      setTimeout(function () {
-        return Module['setStatus']('');
-      }, 1);
-      doRun();
-    }, 1);
-  } else {
+  {
     doRun();
   }
 }
-if (Module['preInit']) {
-  if (typeof Module['preInit'] == 'function') Module['preInit'] = [Module['preInit']];
-  while (Module['preInit'].length > 0) {
-    Module['preInit'].pop()();
-  }
-}
+function preInit() {}
+preInit();
 run();
 
 // end include: postamble.js

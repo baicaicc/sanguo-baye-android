@@ -1,0 +1,584 @@
+diff --git a/Baye/baye_c/src/CMakeLists.txt b/Baye/baye_c/src/CMakeLists.txt
+index c10f496..5a44c64 100644
+--- a/Baye/baye_c/src/CMakeLists.txt
++++ b/Baye/baye_c/src/CMakeLists.txt
+@@ -35,6 +35,7 @@ touch.c
+ config.c
+ miniz.c
+ speed.c
++modern-ui.c
+ platform/common/bios.c
+ platform/common/gui.c
+ platform/common/sys.c
+@@ -100,6 +101,7 @@ if (${CMAKE_SYSTEM_NAME} STREQUAL Emscripten)
+     # iOS 14 兼容模式 - 增加内存并保留异步支持
+     set (CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -s ASSERTIONS=0")
+     set (CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -s 'EXPORTED_RUNTIME_METHODS=[\"stringToUTF8\", \"getValue\", \"setValue\"]'")
++    set (CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -s 'INCOMING_MODULE_JS_API=[\"wasmBinary\", \"onRuntimeInitialized\", \"postRun\", \"locateFile\", \"noInitialRun\"]'")
+     set (CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -s 'EXPORTED_FUNCTIONS=[\"_main\", \"_bayeSetLcdSize\", \"_bayeGameEnvInit\", \"_bayeLoadPeriod\", \"_bayeSendKey\", \"_bayeSendTouchEvent\", \"_bayeSetDebug\", \"_bayeGetSpeed\", \"_bayeSetSpeed\", \"_bayeAlloc\", \"_free\", \"_malloc\", \"_SetAgricultureMultiplier\", \"_SetCommerceMultiplier\"]'")
+     set (CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -s ALLOW_MEMORY_GROWTH=0")
+     set (CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -s INITIAL_MEMORY=64MB")
+@@ -115,4 +117,3 @@ if (${CMAKE_SYSTEM_NAME} STREQUAL Emscripten)
+     #set (CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} --source-map-base http://127.0.0.1:8008/js/")
+     #set (CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -fsanitize=address")
+ endif (${CMAKE_SYSTEM_NAME} STREQUAL Emscripten)
+-
+diff --git a/Baye/baye_c/src/Fight.c b/Baye/baye_c/src/Fight.c
+index 7529629..5c0446e 100644
+--- a/Baye/baye_c/src/Fight.c
++++ b/Baye/baye_c/src/Fight.c
+@@ -20,6 +20,7 @@
+ #define	Fight
+ #include "baye/enghead.h"
+ #include "baye/bind-objects.h"
++#include "baye/modern-ui.h"
+ #include "touch.h"
+ #define		IN_FILE	1	/* 当前文件位置 */
+ 
+@@ -78,6 +79,7 @@ void FgtChkEnd(U8 flag);
+ FAR U8 GamFight(void)
+ {
+     FgtInit();
++    ModernUiRefreshFight();
+     if (!g_FgtOver) {
+         call_hook("enterBattle", NULL);
+ #define CHECK_OVER() if(g_FgtOver) break;
+@@ -1258,6 +1260,7 @@ void FgtShowGen(U8 act)
+     U8	sx,sy,tx,ty,state;
+     JLPOS	*pos;
+ 
++    ModernUiRefreshFight();
+     IF_HAS_HOOK("drawGenerals") {
+         BIND_U8EX("frame", &act);
+         if (CALL_HOOK() == 0) {
+@@ -1528,6 +1531,7 @@ void FgtShowInf(void)
+         GetPersonName(p,sbuf);
+     }
+     FgtStrShowV(STA_XXX,STA_XXY,sbuf);
++    ModernUiRefreshFight();
+     call_hook_s("didRefreshFightStateBar", NULL);
+ #if	(GAM_VER == GAM_DEBUG_MODE)
+     itoa(g_FoucsX,buf,10);
+diff --git a/Baye/baye_c/src/PublicFun.c b/Baye/baye_c/src/PublicFun.c
+index bbfd080..050b548 100644
+--- a/Baye/baye_c/src/PublicFun.c
++++ b/Baye/baye_c/src/PublicFun.c
+@@ -21,6 +21,7 @@
+ #include "baye/enghead.h"
+ #include "touch.h"
+ #include "baye/script.h"
++#include "baye/modern-ui.h"
+ #define		IN_FILE	1	/* 当前文件位置 */
+ 
+ /*本体函数声明*/
+@@ -241,6 +242,8 @@ FAR U16 PlcSplMenuInner(RECT *pRect,U16 pIdx,U8 *buf)
+     pLen = (c_Ex - c_Sx) / ASC_WID;
+     pICnt = (c_Ey - c_Sy) / itemHeight;
+     pItm = gam_strlen(buf) / pLen;
++    ModernUiPrepareMenu(buf, pLen, pItm, pIdx);
++    ModernUiOpen();
+     pSIdx = 0;
+     if(pICnt < pItm)
+         pSIdx = pIdx;
+@@ -444,6 +447,7 @@ moveView:
+ UPDATE_UI:
+ #define UPDATE_UI() \
+         if(pageChanged || selChanged) { \
++            ModernUiUpdate(pIdx, pIdx); \
+             IF_HAS_HOOK("willChangeMenuSelection") { \
+                 BIND_U16EX("index", &pIdx); \
+                 CALL_HOOK(); \
+@@ -469,6 +473,7 @@ RET:
+         BIND_U16EX("index", &pIdx);
+         CALL_HOOK();
+     }
++    ModernUiClose();
+     return pIdx;
+ }
+ /***********************************************************************
+diff --git a/Baye/baye_c/src/baye/modern-ui.h b/Baye/baye_c/src/baye/modern-ui.h
+new file mode 100644
+index 0000000..3206879
+--- /dev/null
++++ b/Baye/baye_c/src/baye/modern-ui.h
+@@ -0,0 +1,59 @@
++#ifndef BAYE_MODERN_UI_H
++#define BAYE_MODERN_UI_H
++
++#include <inc/dictsys.h>
++
++#define MODERN_UI_NONE 0
++#define MODERN_UI_MENU 1
++#define MODERN_UI_PERSON 2
++#define MODERN_UI_TOOL 3
++#define MODERN_UI_NUMBER 4
++#define MODERN_UI_ALERT 5
++#define MODERN_UI_DIALOG 6
++
++#define MODERN_UI_IDS_MAX 256
++#define MODERN_UI_TEXT_MAX 8192
++#define MODERN_FIGHT_MAP_MAX 65536
++#define MODERN_FIGHT_PATH_MAX 512
++
++extern U8 g_ModernUiKind;
++extern U16 g_ModernUiCount;
++extern U16 g_ModernUiSelected;
++extern U16 g_ModernUiActor;
++extern U32 g_ModernUiMin;
++extern U32 g_ModernUiMax;
++extern U32 g_ModernUiValue;
++extern U32 g_ModernUiRevision;
++extern U16 g_ModernUiIds[MODERN_UI_IDS_MAX];
++extern U8 g_ModernUiText[MODERN_UI_TEXT_MAX];
++extern U8 g_ModernCityX[MODERN_UI_IDS_MAX];
++extern U8 g_ModernCityY[MODERN_UI_IDS_MAX];
++extern U8 g_ModernCityLinks[MODERN_UI_IDS_MAX * 8];
++extern U8 g_ModernCityState[MODERN_UI_IDS_MAX];
++extern U16 g_ModernCityBelong[MODERN_UI_IDS_MAX];
++extern U16 g_ModernCitySatrap[MODERN_UI_IDS_MAX];
++extern U16 g_ModernCityFarming[MODERN_UI_IDS_MAX];
++extern U16 g_ModernCityFarmingLimit[MODERN_UI_IDS_MAX];
++extern U16 g_ModernCityCommerce[MODERN_UI_IDS_MAX];
++extern U16 g_ModernCityCommerceLimit[MODERN_UI_IDS_MAX];
++extern U16 g_ModernCityDevotion[MODERN_UI_IDS_MAX];
++extern U16 g_ModernCityMoney[MODERN_UI_IDS_MAX];
++extern U16 g_ModernCityFood[MODERN_UI_IDS_MAX];
++extern U16 g_ModernCityArms[MODERN_UI_IDS_MAX];
++extern U32 g_ModernCityPopulation[MODERN_UI_IDS_MAX];
++extern U32 g_ModernCityPopulationLimit[MODERN_UI_IDS_MAX];
++extern U8 g_ModernFightMap[MODERN_FIGHT_MAP_MAX];
++extern U8 g_ModernFightPath[MODERN_FIGHT_PATH_MAX];
++
++void ModernUiPrepare(U8 kind, U16 count, U16 selected);
++void ModernUiPrepareIds(U8 kind, const U16 *ids, U16 count, U16 selected);
++void ModernUiPrepareMenu(const U8 *buf, U16 itemLen, U16 count, U16 selected);
++void ModernUiPrepareText(U8 kind, const U8 *text, U16 actor, U32 value);
++void ModernUiPrepareNumber(U32 min, U32 max, U32 value);
++void ModernUiOpen(void);
++void ModernUiUpdate(U16 selected, U32 value);
++void ModernUiClose(void);
++void ModernUiRefreshCities(void);
++void ModernUiRefreshFight(void);
++
++#endif
+diff --git a/Baye/baye_c/src/bind-objects.c b/Baye/baye_c/src/bind-objects.c
+index 5dbf5b4..dbf7fc6 100644
+--- a/Baye/baye_c/src/bind-objects.c
++++ b/Baye/baye_c/src/bind-objects.c
+@@ -11,6 +11,7 @@
+ #include "baye/datman.h"
+ #include "baye/comm.h"
+ #include "baye/consdef.h"
++#include "baye/modern-ui.h"
+ 
+ extern U8 g_engineVersion[32];
+ 
+@@ -83,6 +84,35 @@ void bind_init(void) {
+     DEFADD_U32ARR(g_paintPalette, 256);
+     DEFADDF(g_MenuTouchComfirm, U8);
+ 
++    DEFADDF(g_ModernUiKind, U8);
++    DEFADDF(g_ModernUiCount, U16);
++    DEFADDF(g_ModernUiSelected, U16);
++    DEFADDF(g_ModernUiActor, U16);
++    DEFADDF(g_ModernUiMin, U32);
++    DEFADDF(g_ModernUiMax, U32);
++    DEFADDF(g_ModernUiValue, U32);
++    DEFADDF(g_ModernUiRevision, U32);
++    DEFADD_U16ARR(g_ModernUiIds, MODERN_UI_IDS_MAX);
++    DEFADD_GBKARR(g_ModernUiText, MODERN_UI_TEXT_MAX);
++    DEFADD_U8ARR(g_ModernCityX, MODERN_UI_IDS_MAX);
++    DEFADD_U8ARR(g_ModernCityY, MODERN_UI_IDS_MAX);
++    DEFADD_U8ARR(g_ModernCityLinks, MODERN_UI_IDS_MAX * 8);
++    DEFADD_U8ARR(g_ModernCityState, MODERN_UI_IDS_MAX);
++    DEFADD_U16ARR(g_ModernCityBelong, MODERN_UI_IDS_MAX);
++    DEFADD_U16ARR(g_ModernCitySatrap, MODERN_UI_IDS_MAX);
++    DEFADD_U16ARR(g_ModernCityFarming, MODERN_UI_IDS_MAX);
++    DEFADD_U16ARR(g_ModernCityFarmingLimit, MODERN_UI_IDS_MAX);
++    DEFADD_U16ARR(g_ModernCityCommerce, MODERN_UI_IDS_MAX);
++    DEFADD_U16ARR(g_ModernCityCommerceLimit, MODERN_UI_IDS_MAX);
++    DEFADD_U16ARR(g_ModernCityDevotion, MODERN_UI_IDS_MAX);
++    DEFADD_U16ARR(g_ModernCityMoney, MODERN_UI_IDS_MAX);
++    DEFADD_U16ARR(g_ModernCityFood, MODERN_UI_IDS_MAX);
++    DEFADD_U16ARR(g_ModernCityArms, MODERN_UI_IDS_MAX);
++    DEFADD_U32ARR(g_ModernCityPopulation, MODERN_UI_IDS_MAX);
++    DEFADD_U32ARR(g_ModernCityPopulationLimit, MODERN_UI_IDS_MAX);
++    DEFADD_U8ARR(g_ModernFightMap, MODERN_FIGHT_MAP_MAX);
++    DEFADD_U8ARR(g_ModernFightPath, MODERN_FIGHT_PATH_MAX);
++
+     DEFADD_GBKARR(g_errorString, sizeof(g_errorString));
+     {
+         // FOR AYNC CALL
+diff --git a/Baye/baye_c/src/cityedit.c b/Baye/baye_c/src/cityedit.c
+index 1372c6f..f8e5b79 100644
+--- a/Baye/baye_c/src/cityedit.c
++++ b/Baye/baye_c/src/cityedit.c
+@@ -23,6 +23,7 @@
+ #include "baye/enghead.h"
+ #include "touch.h"
+ #include "baye/script.h"
++#include "baye/modern-ui.h"
+ 
+ extern U8 g_engineVersion[32];
+ 
+@@ -967,6 +968,7 @@ FAR U8 GetCitySetInner(CitySetType *pos)
+         {
+             city = ShowCityMap(pos);
+             showflag = 0;
++            ModernUiRefreshCities();
+             call_hook_a("didShowMainMap", NULL);
+         }
+ 
+diff --git a/Baye/baye_c/src/comOut.c b/Baye/baye_c/src/comOut.c
+index 3e7feeb..2c68923 100644
+--- a/Baye/baye_c/src/comOut.c
++++ b/Baye/baye_c/src/comOut.c
+@@ -22,6 +22,7 @@
+ #include "baye/enghead.h"
+ #include "touch.h"
+ #include "baye/script.h"
++#include "baye/modern-ui.h"
+ 
+ /* 当前所在文件 */
+ #define		IN_FILE		21
+@@ -177,6 +178,8 @@ FAR void GamMsgBox(const U8 *buf,U8 delay)
+     U8	h,s;
+     U8	slen;
+ 
++    ModernUiPrepareText(MODERN_UI_ALERT, buf, 0xffff, delay);
++    ModernUiOpen();
+     c_Sx = WK_SX + 5;
+     c_Ex = WK_EX - 4;
+     slen = gam_strlen(buf);
+@@ -197,9 +200,12 @@ FAR void GamMsgBox(const U8 *buf,U8 delay)
+     gam_clrlcd(c_Sx-3,c_Sy-3,c_Ex+3,c_Ey+2);
+     gam_rect(c_Sx-3,c_Sy-3,c_Ex+3,c_Ey+2);
+     GamStrShowS(c_Sx,c_Sy,buf);
+-    if(delay == 0)
++    if(delay == 0) {
++        ModernUiClose();
+         return;
++    }
+     GamDelay(delay*100, 2);
++    ModernUiClose();
+ }
+ /***********************************************************************
+  * 说明:     显示虚拟屏幕到屏幕
+diff --git a/Baye/baye_c/src/gamEng.c b/Baye/baye_c/src/gamEng.c
+index cdaf26f..3df9d3c 100644
+--- a/Baye/baye_c/src/gamEng.c
++++ b/Baye/baye_c/src/gamEng.c
+@@ -22,6 +22,7 @@
+ #include "touch.h"
+ #include "baye/bind-objects.h"
+ #include "baye/script.h"
++#include "baye/modern-ui.h"
+ #include "miniz.h"
+ 
+ #define		IN_FILE	1	/* 当前文件位置 */
+@@ -259,6 +260,8 @@ bool GamMainChose(void)
+                     LoadPeriod(idx + 1);
+                 }
+                 idx = GetAllKings(kings); 	/* 设置历史时期，并获取君主队列 */
++                ModernUiPrepareIds(MODERN_UI_PERSON, kings, idx, 0);
++                ModernUiRefreshCities();
+                 IF_HAS_HOOK("chooseActor") {
+                     king = CALL_HOOK_A();
+                 } else {
+diff --git a/Baye/baye_c/src/infdeal.c b/Baye/baye_c/src/infdeal.c
+index edb82b1..02b242b 100644
+--- a/Baye/baye_c/src/infdeal.c
++++ b/Baye/baye_c/src/infdeal.c
+@@ -23,6 +23,7 @@
+ #include "baye/enghead.h"
+ #include "baye/script.h"
+ #include "baye/bind-objects.h"
++#include "baye/modern-ui.h"
+ 
+ 
+ 
+@@ -648,6 +649,9 @@ FAR void ShowGReport(PersonID person, U8 *str)
+         return;
+     }
+ 
++    ModernUiPrepareText(MODERN_UI_DIALOG, str, person, 0);
++    ModernUiOpen();
++
+     gam_clrlcd(WK_SX + 4,WK_EY - 4 - 44 - 4,WK_EX - 5,WK_EY - 4);
+     gam_rect(WK_SX + 4,WK_EY - 4 - 44 - 4,WK_EX - 5,WK_EY - 5);
+     big.sx = WK_SX + 8;
+@@ -662,6 +666,7 @@ FAR void ShowGReport(PersonID person, U8 *str)
+     ShowPersonHead(WK_SX + 8,WK_EY - 4 - 44 - 4 + 4, person);
+     PlcStrShowS(&big,&small,str);
+     GamDelay(300, 2);
++    ModernUiClose();
+ }
+ 
+ /******************************************************************************
+diff --git a/Baye/baye_c/src/modern-ui.c b/Baye/baye_c/src/modern-ui.c
+new file mode 100644
+index 0000000..c081a98
+--- /dev/null
++++ b/Baye/baye_c/src/modern-ui.c
+@@ -0,0 +1,175 @@
++#include "baye/modern-ui.h"
++#include "baye/script.h"
++#include "baye/comm.h"
++#include "baye/enghead.h"
++
++U8 g_ModernUiKind = MODERN_UI_NONE;
++U16 g_ModernUiCount = 0;
++U16 g_ModernUiSelected = 0;
++U16 g_ModernUiActor = 0xffff;
++U32 g_ModernUiMin = 0;
++U32 g_ModernUiMax = 0;
++U32 g_ModernUiValue = 0;
++U32 g_ModernUiRevision = 0;
++U16 g_ModernUiIds[MODERN_UI_IDS_MAX] = {0};
++U8 g_ModernUiText[MODERN_UI_TEXT_MAX] = {0};
++U8 g_ModernCityX[MODERN_UI_IDS_MAX] = {0};
++U8 g_ModernCityY[MODERN_UI_IDS_MAX] = {0};
++U8 g_ModernCityLinks[MODERN_UI_IDS_MAX * 8] = {0};
++U8 g_ModernCityState[MODERN_UI_IDS_MAX] = {0};
++U16 g_ModernCityBelong[MODERN_UI_IDS_MAX] = {0};
++U16 g_ModernCitySatrap[MODERN_UI_IDS_MAX] = {0};
++U16 g_ModernCityFarming[MODERN_UI_IDS_MAX] = {0};
++U16 g_ModernCityFarmingLimit[MODERN_UI_IDS_MAX] = {0};
++U16 g_ModernCityCommerce[MODERN_UI_IDS_MAX] = {0};
++U16 g_ModernCityCommerceLimit[MODERN_UI_IDS_MAX] = {0};
++U16 g_ModernCityDevotion[MODERN_UI_IDS_MAX] = {0};
++U16 g_ModernCityMoney[MODERN_UI_IDS_MAX] = {0};
++U16 g_ModernCityFood[MODERN_UI_IDS_MAX] = {0};
++U16 g_ModernCityArms[MODERN_UI_IDS_MAX] = {0};
++U32 g_ModernCityPopulation[MODERN_UI_IDS_MAX] = {0};
++U32 g_ModernCityPopulationLimit[MODERN_UI_IDS_MAX] = {0};
++U8 g_ModernFightMap[MODERN_FIGHT_MAP_MAX] = {0};
++U8 g_ModernFightPath[MODERN_FIGHT_PATH_MAX] = {0};
++
++static void ModernUiClearText(void)
++{
++    g_ModernUiText[0] = 0;
++}
++
++static void ModernUiCopyText(const U8 *text)
++{
++    U32 i = 0;
++    if (text != 0) {
++        while (i + 1 < MODERN_UI_TEXT_MAX && text[i] != 0) {
++            g_ModernUiText[i] = text[i];
++            i += 1;
++        }
++    }
++    g_ModernUiText[i] = 0;
++}
++
++void ModernUiPrepare(U8 kind, U16 count, U16 selected)
++{
++    g_ModernUiKind = kind;
++    g_ModernUiCount = count;
++    g_ModernUiSelected = selected;
++    g_ModernUiActor = 0xffff;
++    g_ModernUiMin = 0;
++    g_ModernUiMax = 0;
++    g_ModernUiValue = selected;
++    ModernUiClearText();
++}
++
++void ModernUiPrepareIds(U8 kind, const U16 *ids, U16 count, U16 selected)
++{
++    U16 i;
++    ModernUiPrepare(kind, count, selected);
++    if (count > MODERN_UI_IDS_MAX) count = MODERN_UI_IDS_MAX;
++    g_ModernUiCount = count;
++    for (i = 0; i < count; i += 1) g_ModernUiIds[i] = ids[i];
++}
++
++void ModernUiPrepareMenu(const U8 *buf, U16 itemLen, U16 count, U16 selected)
++{
++    U16 item;
++    U32 out = 0;
++    ModernUiPrepare(MODERN_UI_MENU, count, selected);
++    if (buf == 0 || itemLen == 0) return;
++
++    for (item = 0; item < count && out + 1 < MODERN_UI_TEXT_MAX; item += 1) {
++        U16 end = itemLen;
++        U16 i;
++        while (end > 0 && buf[item * itemLen + end - 1] <= ' ') end -= 1;
++        for (i = 0; i < end && out + 1 < MODERN_UI_TEXT_MAX; i += 1) {
++            g_ModernUiText[out++] = buf[item * itemLen + i];
++        }
++        if (item + 1 < count && out + 1 < MODERN_UI_TEXT_MAX) {
++            g_ModernUiText[out++] = '\n';
++        }
++    }
++    g_ModernUiText[out] = 0;
++}
++
++void ModernUiPrepareText(U8 kind, const U8 *text, U16 actor, U32 value)
++{
++    ModernUiPrepare(kind, 0, 0);
++    g_ModernUiActor = actor;
++    g_ModernUiValue = value;
++    ModernUiCopyText(text);
++}
++
++void ModernUiPrepareNumber(U32 min, U32 max, U32 value)
++{
++    ModernUiPrepare(MODERN_UI_NUMBER, 0, 0);
++    g_ModernUiMin = min;
++    g_ModernUiMax = max;
++    g_ModernUiValue = value;
++}
++
++void ModernUiOpen(void)
++{
++    g_ModernUiRevision += 1;
++    if (has_hook("modernUiOpen")) call_hook_s("modernUiOpen", 0);
++}
++
++void ModernUiUpdate(U16 selected, U32 value)
++{
++    if (g_ModernUiSelected == selected && g_ModernUiValue == value) return;
++    g_ModernUiSelected = selected;
++    g_ModernUiValue = value;
++    g_ModernUiRevision += 1;
++    if (has_hook("modernUiUpdate")) call_hook_s("modernUiUpdate", 0);
++}
++
++void ModernUiClose(void)
++{
++    g_ModernUiRevision += 1;
++    if (has_hook("modernUiClose")) call_hook_s("modernUiClose", 0);
++}
++
++void ModernUiRefreshCities(void)
++{
++    U16 i;
++    U16 link;
++    U16 count = g_engineConfig.citiesCount;
++    U8 *positions = ResLoadToCon(IFACE_CONID, dCityPos, g_CBnkPtr);
++    U8 *links = ResLoadToCon(CITY_LINKR, 1, g_CBnkPtr);
++    if (count > MODERN_UI_IDS_MAX) count = MODERN_UI_IDS_MAX;
++    for (i = 0; i < count; i += 1) {
++        CityType *city = &g_Cities[i];
++        g_ModernCityX[i] = positions[i * 2];
++        g_ModernCityY[i] = positions[i * 2 + 1];
++        for (link = 0; link < 8; link += 1) {
++            g_ModernCityLinks[i * 8 + link] = links[i * 16 + link];
++        }
++        g_ModernCityState[i] = city->State;
++        g_ModernCityBelong[i] = city->Belong;
++        g_ModernCitySatrap[i] = city->SatrapId;
++        g_ModernCityFarming[i] = city->Farming;
++        g_ModernCityFarmingLimit[i] = city->FarmingLimit;
++        g_ModernCityCommerce[i] = city->Commerce;
++        g_ModernCityCommerceLimit[i] = city->CommerceLimit;
++        g_ModernCityDevotion[i] = city->PeopleDevotion;
++        g_ModernCityMoney[i] = city->Money;
++        g_ModernCityFood[i] = city->Food;
++        g_ModernCityArms[i] = city->MothballArms;
++        g_ModernCityPopulation[i] = city->Population;
++        g_ModernCityPopulationLimit[i] = city->PopulationLimit;
++    }
++}
++
++void ModernUiRefreshFight(void)
++{
++    U32 i;
++    U32 mapCount = (U32)g_MapWid * (U32)g_MapHgt;
++    U32 pathCount = FGT_MRG * FGT_MRG + 25;
++    if (mapCount > MODERN_FIGHT_MAP_MAX) mapCount = MODERN_FIGHT_MAP_MAX;
++    if (pathCount > MODERN_FIGHT_PATH_MAX) pathCount = MODERN_FIGHT_PATH_MAX;
++    if (g_FightMapData != 0) {
++        for (i = 0; i < mapCount; i += 1) g_ModernFightMap[i] = g_FightMapData[i];
++    }
++    if (g_FightPath != 0) {
++        for (i = 0; i < pathCount; i += 1) g_ModernFightPath[i] = g_FightPath[i];
++    }
++}
+diff --git a/Baye/baye_c/src/showface.c b/Baye/baye_c/src/showface.c
+index 02d6cb2..a75d0b7 100644
+--- a/Baye/baye_c/src/showface.c
++++ b/Baye/baye_c/src/showface.c
+@@ -23,6 +23,7 @@
+ #include "baye/enghead.h"
+ #include "touch.h"
+ #include "baye/bind-objects.h"
++#include "baye/modern-ui.h"
+ 
+ /*void GetCityProStr(U8 city,U8 pro,U8 *str);
+  void GetPersonProStr(U8 person,U8 pro,U8 *str);
+@@ -265,7 +266,12 @@ U8 ShowGoodsProStr(U8 pro,U8 x,U8 y,U8 wid)
+ FAR ToolID ShowGoodsControlInner(ToolID *goods,ToolID gcount, ToolID init, U8 x0,U8 y0,U8 x1,U8 y1);
+ FAR ToolID ShowGoodsControl(ToolID *goods,ToolID gcount, ToolID init, U8 x0,U8 y0,U8 x1,U8 y1) {
+     int prev = SysScrollingTimerOpen(0);
++    if (gcount) {
++        ModernUiPrepareIds(MODERN_UI_TOOL, goods, gcount, init);
++        ModernUiOpen();
++    }
+     ToolID rv = ShowGoodsControlInner(goods, gcount, init, x0, y0, x1, y1);
++    if (gcount) ModernUiClose();
+     SysScrollingTimerOpen(prev);
+     return rv;
+ }
+@@ -315,6 +321,7 @@ FAR ToolID ShowGoodsControlInner(ToolID *goods,ToolID gcount, ToolID init, U8 x0
+     {
+         if (showflag)
+         {
++            ModernUiUpdate(set, set);
+             gam_clrlcd(x0,y0,x1,y0 + count * ASC_HGT + ASC_HGT - 1);
+             spcv[spc + 1] = ShowGoodsProStr(spcv[spc],x0,y0,wid);
+             for (i = 0;i < count;i ++)
+@@ -763,7 +770,12 @@ U8 ShowPersonProStr(U8 pro,U8 x,U8 y,U8 wid)
+ FAR PersonID ShowPersonControlInner(PersonID *person,U32 pcount,PersonID initSelected,U8 x0,U8 y0,U8 x1,U8 y1);
+ FAR PersonID ShowPersonControl(PersonID *person,U32 pcount,PersonID initSelected,U8 x0,U8 y0,U8 x1,U8 y1) {
+     int prev = SysScrollingTimerOpen(5);
++    if (pcount) {
++        ModernUiPrepareIds(MODERN_UI_PERSON, person, pcount, initSelected);
++        ModernUiOpen();
++    }
+     PersonID id = ShowPersonControlInner(person, pcount, initSelected, x0, y0, x1, y1);
++    if (pcount) ModernUiClose();
+     SysScrollingTimerOpen(prev);
+     return id;
+ }
+@@ -813,6 +825,7 @@ FAR PersonID ShowPersonControlInner(PersonID *person,U32 pcount,PersonID initSel
+     {
+         if (showflag)
+         {
++            ModernUiUpdate(set, set);
+             gam_clrlcd(x0,y0,x1,y1);
+             spcv[spc + 1] = ShowPersonProStr(spcv[spc],x0,y0,wid);
+             for (i = 0;i < count;i ++)
+diff --git a/Baye/baye_c/src/tactic.c b/Baye/baye_c/src/tactic.c
+index d7aa93d..3e989f0 100644
+--- a/Baye/baye_c/src/tactic.c
++++ b/Baye/baye_c/src/tactic.c
+@@ -23,6 +23,7 @@
+ #include "baye/enghead.h"
+ #include "touch.h"
+ #include "baye/script.h"
++#include "baye/modern-ui.h"
+ 
+ /*void ComputerTacticInterior(U8 city);
+  void ComputerTacticDiplomatism(U8 city);
+@@ -1158,7 +1159,10 @@ U8 FunctionMenu(void)
+ FAR U32 NumOperateInner(U32 min,U32 max, U32 donum);
+ FAR U32 NumOperate(U32 min,U32 max, U32 donum) {
+     int prev = SysScrollingTimerOpen(0);
++    ModernUiPrepareNumber(min, max, donum);
++    ModernUiOpen();
+     U32 rv = NumOperateInner(min, max,  donum);
++    ModernUiClose();
+     SysScrollingTimerOpen(prev);
+     return rv;
+ }
+@@ -1216,6 +1220,7 @@ FAR U32 NumOperateInner(U32 min,U32 max, U32 donum)
+     {
+         if (showflag)
+         {
++            ModernUiUpdate(bit, donum);
+             U8 show_enlarged = config_show_enlarged && maxbit > 0;
+             tnum = donum;
+             if (showflag == 2) {
+

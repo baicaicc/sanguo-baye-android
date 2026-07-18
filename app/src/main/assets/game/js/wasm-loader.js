@@ -71,7 +71,7 @@
 
             // WASM预加载完成后，动态加载baye.v2.js
             const script = document.createElement('script');
-            script.src = 'js/baye.v2.js?ver=202508130929';
+            script.src = 'js/baye.v2.js?ver=3000000';
             script.onload = function() {
                 console.log('✅ baye.v2.js 加载完成');
             };
@@ -84,7 +84,7 @@
             console.error('❌ WASM 文件预加载失败:', e);
             // 失败时尝试同步加载
             const script = document.createElement('script');
-            script.src = 'js/baye.v2.js?ver=202508130929';
+                script.src = 'js/baye.v2.js?ver=3000000';
             script.onload = function() {
                 console.log('⚠️ 降级到同步加载模式');
             };

@@ -57,7 +57,15 @@
         var host = byId('rm-screen-host');
         var app = byId('app');
         if (host && app) host.appendChild(app);
+        if (host && !byId('rm-boot-plate')) {
+            var boot = document.createElement('div');
+            boot.id = 'rm-boot-plate';
+            boot.className = 'rm-boot-plate';
+            boot.innerHTML = '<small>SANGUO BAYE · 3.0</small><strong>三国霸业</strong><span>正在铺陈山河</span><i></i>';
+            host.appendChild(boot);
+        }
 
+        document.body.classList.add('rm-booting');
         document.body.classList.add('remaster-ready');
         bindControls();
         layout();
@@ -129,8 +137,15 @@
         byId('rm-gate-copy').textContent = config.copy || '原作规则，现代呈现。';
     }
 
+    function finishBoot() {
+        document.body.classList.remove('rm-booting');
+        var boot = byId('rm-boot-plate');
+        if (boot) boot.classList.add('hidden');
+    }
+
     function showChoice(config, onChoose) {
         ensureDom();
+        finishBoot();
         var gate = byId('rm-gate');
         var list = byId('rm-choice-list');
         if (!gate || !list) return;
@@ -208,6 +223,17 @@
     function actorOptions() {
         var ids = [];
         var seen = {};
+        var modernCount = Number(window.baye.data.g_ModernUiCount || 0);
+        if (Number(window.baye.data.g_ModernUiKind) === 2 && modernCount > 0) {
+            for (var modernIndex = 0; modernIndex < modernCount; modernIndex += 1) {
+                var modernId = Number(window.baye.data.g_ModernUiIds[modernIndex]);
+                if (modernId >= 0 && modernId < 65535 && !seen[modernId]) {
+                    seen[modernId] = true;
+                    ids.push(modernId);
+                }
+            }
+            return ids;
+        }
         var cities = window.baye.data.g_Cities || [];
         for (var index = 0; index < cities.length; index += 1) {
             var belong = Number(cities[index].Belong || 0);
@@ -236,7 +262,7 @@
             engineChoice({
                 heading: '再定山河',
                 subtitle: '保留原作规则与剧本，以现代横屏界面重新出征。',
-                kicker: 'SANGUO BAYE · 2.0',
+                kicker: 'SANGUO BAYE · 3.0',
                 copy: '群雄竞逐，城池更迭。你的每一道军令，仍由原作引擎计算。',
                 items: [
                     { title: '新建霸业', subtitle: '从四大历史剧本中选择一段征程' },
@@ -291,94 +317,20 @@
 
         baye.hooks.didOpenNewGame = function () {
             state.mode = 'world';
+            finishBoot();
             hideChoice();
+            if (window.BayeGameView) window.BayeGameView.setMode('world');
             updateHud();
             return 0;
         };
 
         baye.hooks.didLoadGame = function () {
             state.mode = 'world';
+            finishBoot();
             hideChoice();
+            if (window.BayeGameView) window.BayeGameView.setMode('world');
             updateHud();
             return 0;
-        };
-
-        baye.hooks.didShowMainMap = function () {
-            state.mode = 'world';
-            updateHud();
-            return -1;
-        };
-
-        baye.hooks.enterBattle = function () {
-            state.mode = 'battle';
-            byId('rm-mode').textContent = '战场';
-            updateHud();
-            return -1;
-        };
-
-        baye.hooks.exitBattle = function () {
-            state.mode = 'world';
-            byId('rm-mode').textContent = '天下';
-            updateHud();
-            return -1;
-        };
-
-        baye.hooks.mainSystemMenu = function () {
-            var items = [
-                { title: '结束本月', subtitle: '完成当前策略阶段，推进时间' },
-                { title: '保存进度', subtitle: '写入一个本机存档槽位' },
-                { title: '返回主界面', subtitle: '结束本次游戏并回到入口' }
-            ];
-            engineChoice({
-                heading: '军府议程',
-                subtitle: '安排时间、保存局势或结束本次征程。',
-                kicker: 'SYSTEM ORDERS',
-                copy: '谨慎落子。推进月份后，其他势力也将采取行动。',
-                items: items
-            }, items.map(function (item) { return item.title; }));
-        };
-
-        baye.hooks.showMainHelp = function () {
-            engineChoice({
-                heading: '出征手册',
-                subtitle: '方向键负责移动与选择；“确认”执行命令；“返回”退回上一层；“系统”保存进度或结束月份。',
-                kicker: 'FIELD MANUAL',
-                copy: '这仍是你记忆中的三国霸业。规则没有改变，操作已经为横屏触控重新排布。',
-                items: [
-                    { title: '返回战局', subtitle: '关闭手册，继续当前征程' }
-                ]
-            }, ['返回战局']);
-        };
-
-        baye.hooks.fightOpenMainMenu = function () {
-            var items = [
-                { title: '结束回合', subtitle: '让所有待命单位结束行动' },
-                { title: '全军撤退', subtitle: '放弃当前战斗并承担结果' }
-            ];
-            engineChoice({
-                heading: '战场军令',
-                subtitle: '当前回合的全军操作。',
-                kicker: 'BATTLE ORDERS',
-                copy: '兵贵神速，也贵知止。',
-                items: items
-            }, items.map(function (item) { return item.title; }));
-        };
-
-        baye.hooks.fightChooseAction = function () {
-            var items = [
-                { title: '攻击', subtitle: '对范围内的敌军发动进攻' },
-                { title: '计谋', subtitle: '消耗资源施展武将技能' },
-                { title: '查看', subtitle: '检查单位与地形详情' },
-                { title: '待机', subtitle: '结束当前武将行动' }
-            ];
-            engineChoice({
-                heading: '武将行动',
-                subtitle: '选择当前单位接下来执行的动作。',
-                kicker: 'UNIT ACTION',
-                copy: '地形、兵种与士气共同决定一次交锋的结果。',
-                items: items,
-                kind: 'scenarios'
-            }, items.map(function (item) { return item.title; }));
         };
     }
 
@@ -398,9 +350,13 @@
 
     function ownedCityCount(playerKing) {
         var count = 0;
-        var cities = (window.baye && window.baye.data && window.baye.data.g_Cities) || [];
-        for (var index = 0; index < cities.length; index += 1) {
-            if (Number(cities[index].Belong) === playerKing + 1) count += 1;
+        var data = window.baye && window.baye.data;
+        var belongs = data && data.g_ModernCityBelong;
+        var cities = (data && data.g_Cities) || [];
+        var length = belongs ? Math.min(belongs.length, 256) : cities.length;
+        for (var index = 0; index < length; index += 1) {
+            var belong = belongs ? Number(belongs[index]) : Number(cities[index].Belong);
+            if (belong === playerKing + 1) count += 1;
         }
         return count;
     }
@@ -426,6 +382,17 @@
         ensureDom();
         ensureEngineData();
         configureHooks();
+        if (window.BayeGameView) {
+            window.BayeGameView.install({
+                baye: window.baye,
+                KEY: KEY,
+                sendKey: sendKey,
+                onMode: function (nextMode) {
+                    state.mode = nextMode;
+                    updateHud();
+                }
+            });
+        }
         if (typeof window.lcdBlur === 'function') window.lcdBlur(true);
         layout();
         state.hudTimer = window.setInterval(updateHud, 1200);

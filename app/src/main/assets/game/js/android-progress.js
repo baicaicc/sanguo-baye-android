@@ -33,8 +33,8 @@
 
     function applyClassicSettings() {
         localStorage.setItem('baye/libname', '三国霸业-词典原版');
-        localStorage.setItem('baye/libpath', 'libs/dat-v2-mod.lib');
-        localStorage.setItem('baye/resolution', '1');
+        localStorage.setItem('baye/libpath', 'libs/dat-mod.lib');
+        localStorage.setItem('baye/resolution', '0');
         localStorage.setItem('baye/uiKind', 'mobile');
         localStorage.setItem('baye/mpage', '0');
     }

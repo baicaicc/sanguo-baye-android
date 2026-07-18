@@ -364,6 +364,15 @@ function loadLibDefault(then) {
 }
 
 function bayeMain() {
+    var engineBackend = 'v3-classic-rules-modern-canvas';
+    if (window.localStorage['baye/engineBackend'] !== engineBackend) {
+        window.localStorage.removeItem('baye//data/dat.lib');
+        libCacheClear(function() {
+            window.localStorage['baye/engineBackend'] = engineBackend;
+            bayeMain();
+        });
+        return;
+    }
     // 检查是否是三国霸业原版
     var libpath = window.localStorage['baye/libpath'];
     var libname = window.localStorage['baye/libname'];
